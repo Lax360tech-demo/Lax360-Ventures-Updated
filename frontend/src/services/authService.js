@@ -4,6 +4,7 @@ export const BACKEND_OFFLINE_ERROR =
   'Unable to connect to the authentication server. Please start the backend and try again.';
 
 const AUTH_BASE = INTEGRATION_CONFIG.authEndpoint.replace(/\/$/, '');
+let inMemoryToken = null;
 
 function extractErrorMessage(data, fallback = 'Authentication request failed.') {
   if (!data) return fallback;
@@ -17,12 +18,14 @@ function extractErrorMessage(data, fallback = 'Authentication request failed.') 
 
 async function authFetch(path, options = {}) {
   let res;
+  const authHeaders = inMemoryToken ? { Authorization: `Bearer ${inMemoryToken}` } : {};
   try {
     res = await fetch(`${AUTH_BASE}${path}`, {
       credentials: 'include',
       ...options,
       headers: {
         'Content-Type': 'application/json',
+        ...authHeaders,
         ...(options.headers || {}),
       },
     });
@@ -60,6 +63,7 @@ export const authService = {
         password,
       }),
     });
+    inMemoryToken = data.access_token || null;
     return data.user;
   },
 
@@ -73,6 +77,7 @@ export const authService = {
         password,
       }),
     });
+    inMemoryToken = data.access_token || null;
     return data.user;
   },
 
@@ -95,6 +100,8 @@ export const authService = {
       await authFetch('/logout', { method: 'POST' });
     } catch {
       // Clear client state even if backend is unreachable during logout
+    } finally {
+      inMemoryToken = null;
     }
   },
 
