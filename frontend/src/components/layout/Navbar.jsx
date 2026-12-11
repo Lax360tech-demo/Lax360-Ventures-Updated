@@ -35,7 +35,7 @@ export default function Navbar() {
 
   return (
     <header
-      className={`sticky top-0 z-50 transition-all duration-300 ${
+      className={`sticky top-0 z-50 backdrop-blur-md transition-all duration-300 ${
         scrolled
           ? 'glass-nav border-b border-[#E5E2DA]/90 shadow-[0_1px_12px_rgba(20,20,19,0.04)]'
           : 'bg-[#FAF9F6]/90 border-b border-transparent'
