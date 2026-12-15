@@ -1,5 +1,6 @@
 from datetime import datetime, timezone
-from typing import Optional
+import json
+from typing import Any, Optional
 
 import jwt
 from fastapi import APIRouter, Depends, HTTPException, Request, Response, status
@@ -30,6 +31,7 @@ class RegisterIn(BaseModel):
     email: str = Field(min_length=3, max_length=254)
     mobile: Optional[str] = Field(default="", max_length=30)
     password: str = Field(min_length=6, max_length=128)
+    profileData: Optional[dict[str, Any]] = Field(default=None)
 
 
 class LoginIn(BaseModel):
@@ -41,6 +43,18 @@ class ForgotPasswordIn(BaseModel):
     email: str = Field(min_length=3, max_length=254)
 
 
+def _parse_profile_data(raw: Any) -> dict[str, Any]:
+    if isinstance(raw, dict):
+        return raw
+    if isinstance(raw, str) and raw.strip():
+        try:
+            parsed = json.loads(raw)
+            return parsed if isinstance(parsed, dict) else {}
+        except Exception:
+            return {}
+    return {}
+
+
 def _serialize_user(user: dict) -> dict:
     return {
         "id": user["id"],
@@ -48,6 +62,7 @@ def _serialize_user(user: dict) -> dict:
         "email": user["email"],
         "mobile": user.get("mobile") or "",
         "role": user["role"],
+        "profileData": _parse_profile_data(user.get("profile_data")),
         "createdAt": user["created_at"],
     }
 
@@ -200,6 +215,7 @@ def register_user(payload: RegisterIn, response: Response):
         mobile=(payload.mobile or "").strip(),
         password_hash=hash_password(payload.password),
         role="user",
+        profile_data=payload.profileData or {},
     )
     token = _issue_session_token(created_user)
     _set_auth_cookie(response, token)

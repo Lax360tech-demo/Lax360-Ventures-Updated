@@ -67,7 +67,7 @@ export const authService = {
     return data.user;
   },
 
-  async register({ fullName, email, mobile, password }) {
+  async register({ fullName, email, mobile, password, profileData }) {
     const data = await authFetch('/register', {
       method: 'POST',
       body: JSON.stringify({
@@ -75,6 +75,7 @@ export const authService = {
         email: email.trim().toLowerCase(),
         mobile: (mobile || '').trim(),
         password,
+        profileData: profileData || {},
       }),
     });
     inMemoryToken = data.access_token || null;

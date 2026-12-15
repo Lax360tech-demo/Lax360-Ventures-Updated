@@ -92,8 +92,11 @@ export default function Login({ defaultPortal = 'customer' }) {
             ? 'Reset Password'
             : isAdminPortal
               ? 'Administrator Sign In'
-              : 'Sign in to LAX360'}
+              : 'Welcome back'}
         </h1>
+        {!forgotMode && !isAdminPortal && (
+          <p className="mt-1.5 text-sm text-[#57544F]">Log in to your LAX360 account.</p>
+        )}
 
         {pendingProductName && !forgotMode && !isAdminPortal && (
           <div className="mt-4 rounded-xl border border-[#1B4332]/20 bg-[#EAF1ED] px-4 py-3 text-xs text-[#1B4332]">
@@ -157,7 +160,7 @@ export default function Login({ defaultPortal = 'customer' }) {
               <input
                 type="email"
                 {...register('email')}
-                placeholder="Enter your email address"
+                placeholder="name@example.com"
                 className="w-full rounded-xl border border-[#D6D2C9] bg-[#FAF9F6] px-4 py-2.5 text-sm text-[#141413] focus:border-[#1B4332] focus:bg-white focus:outline-none"
               />
               {errors.email && (

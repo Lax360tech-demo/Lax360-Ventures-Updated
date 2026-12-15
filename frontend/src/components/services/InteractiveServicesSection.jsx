@@ -10,6 +10,7 @@ import ServiceDetailModal from './ServiceDetailModal';
 import { EASE_LUSION, MagneticWrap } from '../common/MotionPrimitives';
 
 gsap.registerPlugin(ScrollTrigger);
+ScrollTrigger.config({ ignoreMobileResize: true });
 
 export default function InteractiveServicesSection({ isOverview = false }) {
   const sectionRef = useRef(null);
@@ -24,27 +25,29 @@ export default function InteractiveServicesSection({ isOverview = false }) {
   useEffect(() => {
     const ctx = gsap.context(() => {
       gsap.from('.gs-service-heading', {
-        y: 28,
+        y: 22,
         opacity: 0,
-        duration: 0.8,
-        stagger: 0.1,
+        duration: 0.7,
+        stagger: 0.08,
         ease: 'power3.out',
+        clearProps: 'opacity,transform',
         scrollTrigger: {
           trigger: sectionRef.current,
-          start: 'top 82%',
+          start: 'top 95%',
           once: true,
         },
       });
 
       gsap.from('.gs-service-card', {
-        y: 34,
+        y: 26,
         opacity: 0,
-        duration: 0.75,
-        stagger: 0.08,
+        duration: 0.65,
+        stagger: 0.06,
         ease: 'power3.out',
+        clearProps: 'opacity,transform',
         scrollTrigger: {
           trigger: '.gs-services-grid',
-          start: 'top 84%',
+          start: 'top 95%',
           once: true,
         },
       });

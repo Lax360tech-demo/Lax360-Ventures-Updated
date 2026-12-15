@@ -443,7 +443,7 @@ export default function CurvedLensCarousel({
     }
 
     const onDown = (e: PointerEvent) => {
-      if (e.button !== 0) return
+      if (!e.isPrimary || e.button !== 0) return
       dragging = true
       dragX = lastX = e.clientX
       lastT = e.timeStamp
@@ -518,12 +518,14 @@ export default function CurvedLensCarousel({
     }
     const onMotion = () => kick()
 
-    const onEnter = () => {
-      hovered = true
+    const onEnter = (e: PointerEvent) => {
+      if (e.pointerType === "mouse") hovered = true
     }
-    const onLeave = () => {
-      hovered = false
-      kick()
+    const onLeave = (e: PointerEvent) => {
+      if (e.pointerType === "mouse") {
+        hovered = false
+        kick()
+      }
     }
 
     canvas.addEventListener("pointerenter", onEnter)

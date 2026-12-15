@@ -1,7 +1,8 @@
 from contextlib import contextmanager
 from datetime import datetime, timezone
+import json
 import sqlite3
-from typing import Optional
+from typing import Any, Optional
 import uuid
 
 import httpx
@@ -134,10 +135,12 @@ def create_user(
     mobile: str,
     password_hash: str,
     role: str = "user",
+    profile_data: Optional[dict[str, Any]] = None,
     user_id: Optional[str] = None,
 ) -> dict:
     uid = user_id or f"usr_{uuid.uuid4().hex[:12]}"
     now_iso = datetime.now(timezone.utc).isoformat()
+    normalized_profile = profile_data or {}
     record = {
         "id": uid,
         "full_name": full_name,
@@ -145,23 +148,37 @@ def create_user(
         "mobile": mobile or "",
         "password_hash": password_hash,
         "role": role,
+        "profile_data": normalized_profile if USE_SUPABASE else json.dumps(normalized_profile),
         "is_active": True if USE_SUPABASE else 1,
         "created_at": now_iso,
     }
     if USE_SUPABASE:
-        rows = _supabase_request(
-            "POST",
-            "users",
-            json_body=record,
-            prefer="return=representation",
-        )
-        return rows[0] if rows else record
+        try:
+            rows = _supabase_request(
+                "POST",
+                "users",
+                json_body=record,
+                prefer="return=representation",
+            )
+            return rows[0] if rows else record
+        except RuntimeError as exc:
+            # Fallback if Supabase table has not yet had profile_data column migrated
+            if "profile_data" in str(exc):
+                fallback_record = {k: v for k, v in record.items() if k != "profile_data"}
+                rows = _supabase_request(
+                    "POST",
+                    "users",
+                    json_body=fallback_record,
+                    prefer="return=representation",
+                )
+                return rows[0] if rows else fallback_record
+            raise
 
     with get_sqlite_db() as conn:
         conn.execute(
             """
-            INSERT INTO users (id, full_name, email, mobile, password_hash, role, is_active, created_at)
-            VALUES (?, ?, ?, ?, ?, ?, ?, ?)
+            INSERT INTO users (id, full_name, email, mobile, password_hash, role, profile_data, is_active, created_at)
+            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
             """,
             (
                 record["id"],
@@ -170,6 +187,7 @@ def create_user(
                 record["mobile"],
                 record["password_hash"],
                 record["role"],
+                record["profile_data"],
                 record["is_active"],
                 record["created_at"],
             ),
@@ -180,17 +198,29 @@ def create_user(
 
 def list_all_users() -> list[dict]:
     if USE_SUPABASE:
-        return _supabase_request(
-            "GET",
-            "users",
-            params={
-                "select": "id,full_name,email,mobile,role,is_active,created_at",
-                "order": "created_at.desc",
-            },
-        ) or []
+        try:
+            return _supabase_request(
+                "GET",
+                "users",
+                params={
+                    "select": "id,full_name,email,mobile,role,profile_data,is_active,created_at",
+                    "order": "created_at.desc",
+                },
+            ) or []
+        except RuntimeError as exc:
+            if "profile_data" in str(exc):
+                return _supabase_request(
+                    "GET",
+                    "users",
+                    params={
+                        "select": "id,full_name,email,mobile,role,is_active,created_at",
+                        "order": "created_at.desc",
+                    },
+                ) or []
+            raise
     with get_sqlite_db() as conn:
         rows = conn.execute(
-            "SELECT id, full_name, email, mobile, role, is_active, created_at FROM users ORDER BY created_at DESC"
+            "SELECT id, full_name, email, mobile, role, profile_data, is_active, created_at FROM users ORDER BY created_at DESC"
         ).fetchall()
         return [dict(r) for r in rows]
 
@@ -284,11 +314,15 @@ def init_db() -> None:
                     mobile TEXT DEFAULT '',
                     password_hash TEXT NOT NULL,
                     role TEXT NOT NULL DEFAULT 'user',
+                    profile_data TEXT NOT NULL DEFAULT '{}',
                     is_active INTEGER NOT NULL DEFAULT 1,
                     created_at TEXT NOT NULL
                 )
                 """
             )
+            cols = {row["name"] for row in conn.execute("PRAGMA table_info(users)").fetchall()}
+            if "profile_data" not in cols:
+                conn.execute("ALTER TABLE users ADD COLUMN profile_data TEXT NOT NULL DEFAULT '{}'")
             conn.execute(
                 """
                 CREATE TABLE IF NOT EXISTS user_sessions (

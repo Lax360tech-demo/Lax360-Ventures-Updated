@@ -3,7 +3,7 @@ import { useInView } from 'framer-motion';
 
 export default function AnimatedCounter({ value, suffix = '', duration = 1200 }) {
   const ref = useRef(null);
-  const inView = useInView(ref, { once: true, amount: 0.5 });
+  const inView = useInView(ref, { once: true, amount: 'some' });
   const [display, setDisplay] = useState(0);
 
   useEffect(() => {

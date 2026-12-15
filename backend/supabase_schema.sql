@@ -7,6 +7,7 @@ create table if not exists public.users (
   mobile text default '',
   password_hash text not null,
   role text not null default 'user' check (role in ('user', 'admin', 'super_admin')),
+  profile_data jsonb not null default '{}'::jsonb,
   is_active boolean not null default true,
   created_at timestamptz not null default now()
 );

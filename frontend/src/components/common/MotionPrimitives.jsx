@@ -9,7 +9,7 @@ export function RevealText({ children, delay = 0, className = '' }) {
       <motion.div
         initial={{ y: 20, opacity: 0 }}
         whileInView={{ y: 0, opacity: 1 }}
-        viewport={{ once: true, amount: 0.05 }}
+        viewport={{ once: true, amount: 'some' }}
         transition={{ duration: 0.65, delay, ease: EASE_LUSION }}
       >
         {children}
@@ -23,7 +23,7 @@ export function FadeUp({ children, delay = 0, className = '' }) {
     <motion.div
       initial={{ opacity: 0, y: 22 }}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.05 }}
+      viewport={{ once: true, amount: 'some' }}
       transition={{ duration: 0.65, delay, ease: EASE_LUSION }}
       className={className}
     >
@@ -57,7 +57,12 @@ export function MagneticWrap({ children, strength = 0.22, className = '' }) {
   const springX = useSpring(x, { stiffness: 260, damping: 20 });
   const springY = useSpring(y, { stiffness: 260, damping: 20 });
 
+  const isFinePointer = () =>
+    typeof window !== 'undefined' &&
+    window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+
   const handleMouseMove = (e) => {
+    if (!isFinePointer()) return;
     const el = ref.current;
     if (!el) return;
     const rect = el.getBoundingClientRect();
@@ -103,6 +108,12 @@ export function TiltCard({ children, className = '', cursorLabel }) {
   });
 
   const handleMove = (e) => {
+    if (
+      typeof window !== 'undefined' &&
+      !window.matchMedia('(hover: hover) and (pointer: fine)').matches
+    ) {
+      return;
+    }
     const el = ref.current;
     if (!el) return;
     const rect = el.getBoundingClientRect();

@@ -16,7 +16,7 @@ export default function KineticMarquee() {
       <motion.div
         animate={{ x: ['0%', '-50%'] }}
         transition={{ duration: 28, repeat: Infinity, ease: 'linear' }}
-        className="flex w-max items-center gap-8 whitespace-nowrap"
+        className="flex w-max items-center gap-8 whitespace-nowrap will-change-transform"
       >
         {[...ITEMS, ...ITEMS].map((item, idx) => (
           <div key={idx} className="flex items-center gap-8">
