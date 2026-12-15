@@ -366,7 +366,9 @@ export default function CurvedLensCarousel({
       gl.clear(gl.COLOR_BUFFER_BIT)
       gl.uniform2f(u.uRes, W, H)
       gl.uniform2f(u.uSize, cw, ch)
-      gl.uniform1f(u.uBend, bend)
+      // Scale lens curvature down on narrower viewports where each card spans a larger fraction of screen width
+      const responsiveBend = W < 640 ? bend * 0.16 : W < 1024 ? bend * 0.45 : bend
+      gl.uniform1f(u.uBend, responsiveBend)
       gl.uniform1f(u.uVel, reduced.matches ? 0 : Math.max(-1, Math.min(1, vel * 0.12)))
       gl.uniform1f(u.uLift, 0.0)
       const step = cw + gap
