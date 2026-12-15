@@ -3,7 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
 import { Search, X } from 'lucide-react';
 import CurvedLensCarousel from '../ui/3d-curved-carousel';
-import { cmsStore } from '../../services/cmsStore';
+import { cmsStore, useCmsVersion } from '../../services/cmsStore';
 import { PRODUCT_CATEGORIES } from '../../data/products';
 
 const textureCache = new Map();
@@ -179,7 +179,8 @@ function buildProductCardTexture(product, index) {
 
 export default function ProductEcosystemCarousel() {
   const navigate = useNavigate();
-  const allProducts = useMemo(() => cmsStore.getProducts(), []);
+  const cmsVersion = useCmsVersion();
+  const allProducts = useMemo(() => cmsStore.getProducts(), [cmsVersion]);
   const [query, setQuery] = useState('');
   const [selectedCategory, setSelectedCategory] = useState('All Categories');
   const [activeSlideIdx, setActiveSlideIdx] = useState(0);

@@ -1,13 +1,18 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useOutletContext } from 'react-router-dom';
 import { Plus, Pencil, Trash2 } from 'lucide-react';
-import { cmsStore } from '../../services/cmsStore';
+import { cmsStore, useCmsVersion } from '../../services/cmsStore';
 
 export default function AdminCategories() {
   const { notify, adminEmail } = useOutletContext();
+  const cmsVersion = useCmsVersion();
   const [categories, setCategories] = useState(() => cmsStore.getCategories());
   const [newName, setNewName] = useState('');
   const [editing, setEditing] = useState(null);
+
+  useEffect(() => {
+    setCategories(cmsStore.getCategories());
+  }, [cmsVersion]);
 
   const reload = () => setCategories(cmsStore.getCategories());
 

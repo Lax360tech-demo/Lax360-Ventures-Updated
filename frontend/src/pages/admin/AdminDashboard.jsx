@@ -1,7 +1,13 @@
+import { useEffect } from 'react';
 import { Package, Globe, FolderTree, ClipboardList } from 'lucide-react';
-import { cmsStore } from '../../services/cmsStore';
+import { cmsStore, useCmsVersion } from '../../services/cmsStore';
 
 export default function AdminDashboard() {
+  useCmsVersion();
+  useEffect(() => {
+    cmsStore.hydrateFromServer();
+    cmsStore.hydrateLogsFromServer();
+  }, []);
   const products = cmsStore.getProducts();
   const demos = cmsStore.getFeaturedDemos();
   const categories = cmsStore.getCategories();

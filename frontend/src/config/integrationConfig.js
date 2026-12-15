@@ -10,6 +10,7 @@ export const INTEGRATION_CONFIG = {
   demoRequestEndpoint: import.meta.env.VITE_DEMO_REQUEST_API_URL || `${API_BASE}/api/demo-requests`,
   contactEnquiryEndpoint: import.meta.env.VITE_CONTACT_API_URL || `${API_BASE}/api/contact`,
   authEndpoint: import.meta.env.VITE_AUTH_API_URL || `${API_BASE}/api/auth`,
+  cmsEndpoint: import.meta.env.VITE_CMS_API_URL || `${API_BASE}/api/cms`,
 
   // Public routing identifier only — backend maps this to the verified admin inbox
   adminNotificationChannel: 'LAX360_VENTURES_ADMIN_INBOX',

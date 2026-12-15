@@ -1,7 +1,7 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useOutletContext } from 'react-router-dom';
 import { Plus, Pencil, Trash2, ArrowUpRight, X } from 'lucide-react';
-import { cmsStore } from '../../services/cmsStore';
+import { cmsStore, useCmsVersion } from '../../services/cmsStore';
 
 const EMPTY = {
   name: '',
@@ -15,10 +15,15 @@ const EMPTY = {
 
 export default function AdminLiveDemos() {
   const { notify, adminEmail } = useOutletContext();
+  const cmsVersion = useCmsVersion();
   const [demos, setDemos] = useState(() => cmsStore.getFeaturedDemos());
   const [modalOpen, setModalOpen] = useState(false);
   const [editingId, setEditingId] = useState(null);
   const [form, setForm] = useState(EMPTY);
+
+  useEffect(() => {
+    setDemos(cmsStore.getFeaturedDemos());
+  }, [cmsVersion]);
 
   const reload = () => setDemos(cmsStore.getFeaturedDemos());
 

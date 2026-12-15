@@ -26,3 +26,11 @@ create index if not exists idx_user_sessions_user_id on public.user_sessions (us
 -- Lock down direct public/anon access; backend uses SUPABASE_SERVICE_ROLE_KEY
 alter table public.users enable row level security;
 alter table public.user_sessions enable row level security;
+
+create table if not exists public.cms_state (
+  key text primary key,
+  value jsonb not null,
+  updated_at timestamptz not null default now()
+);
+
+alter table public.cms_state enable row level security;

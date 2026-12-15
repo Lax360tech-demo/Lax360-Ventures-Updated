@@ -6,6 +6,10 @@ export const BACKEND_OFFLINE_ERROR =
 const AUTH_BASE = INTEGRATION_CONFIG.authEndpoint.replace(/\/$/, '');
 let inMemoryToken = null;
 
+export function getAuthToken() {
+  return inMemoryToken;
+}
+
 function extractErrorMessage(data, fallback = 'Authentication request failed.') {
   if (!data) return fallback;
   if (typeof data.detail === 'string' && data.detail.trim()) return data.detail;

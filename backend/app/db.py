@@ -301,6 +301,56 @@ def revoke_session(jti: str) -> None:
         conn.execute("UPDATE user_sessions SET revoked = 1 WHERE jti = ?", (jti,))
 
 
+def get_all_cms_state() -> dict[str, Any]:
+    """Return all persisted CMS state entries keyed by section name."""
+    if USE_SUPABASE:
+        try:
+            rows = _supabase_request(
+                "GET",
+                "cms_state",
+                params={"select": "key,value"},
+            ) or []
+            return {row["key"]: row["value"] for row in rows}
+        except RuntimeError:
+            return {}
+
+    with get_sqlite_db() as conn:
+        rows = conn.execute("SELECT key, value FROM cms_state").fetchall()
+        out: dict[str, Any] = {}
+        for row in rows:
+            try:
+                out[row["key"]] = json.loads(row["value"])
+            except Exception:
+                pass
+        return out
+
+
+def set_cms_state(key: str, value: Any) -> None:
+    """Upsert a CMS state section by key into SQLite or Supabase."""
+    now_iso = datetime.now(timezone.utc).isoformat()
+    if USE_SUPABASE:
+        _supabase_request(
+            "POST",
+            "cms_state",
+            params={"on_conflict": "key"},
+            json_body={"key": key, "value": value, "updated_at": now_iso},
+            prefer="resolution=merge-duplicates,return=minimal",
+        )
+        return
+
+    with get_sqlite_db() as conn:
+        conn.execute(
+            """
+            INSERT INTO cms_state (key, value, updated_at)
+            VALUES (?, ?, ?)
+            ON CONFLICT(key) DO UPDATE SET
+                value = excluded.value,
+                updated_at = excluded.updated_at
+            """,
+            (key, json.dumps(value), now_iso),
+        )
+
+
 def init_db() -> None:
     """Initialize database schema (SQLite) and seed the initial Super Admin account."""
     if not USE_SUPABASE:
@@ -332,6 +382,15 @@ def init_db() -> None:
                     revoked INTEGER NOT NULL DEFAULT 0,
                     created_at TEXT NOT NULL,
                     FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
+                )
+                """
+            )
+            conn.execute(
+                """
+                CREATE TABLE IF NOT EXISTS cms_state (
+                    key TEXT PRIMARY KEY,
+                    value TEXT NOT NULL,
+                    updated_at TEXT NOT NULL
                 )
                 """
             )

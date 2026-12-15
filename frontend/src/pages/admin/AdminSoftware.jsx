@@ -1,7 +1,7 @@
-import { useState, useMemo } from 'react';
+import { useEffect, useState, useMemo } from 'react';
 import { useOutletContext } from 'react-router-dom';
 import { Plus, Search, Pencil, Trash2, X } from 'lucide-react';
-import { cmsStore } from '../../services/cmsStore';
+import { cmsStore, useCmsVersion } from '../../services/cmsStore';
 
 const EMPTY = {
   name: '',
@@ -15,8 +15,13 @@ const EMPTY = {
 
 export default function AdminSoftware() {
   const { notify, adminEmail } = useOutletContext();
+  const cmsVersion = useCmsVersion();
   const [products, setProducts] = useState(() => cmsStore.getProducts());
-  const categories = useMemo(() => cmsStore.getCategories(), []);
+  const categories = useMemo(() => cmsStore.getCategories(), [cmsVersion]);
+
+  useEffect(() => {
+    setProducts(cmsStore.getProducts());
+  }, [cmsVersion]);
   const [search, setSearch] = useState('');
   const [catFilter, setCatFilter] = useState('All Categories');
   const [modalOpen, setModalOpen] = useState(false);

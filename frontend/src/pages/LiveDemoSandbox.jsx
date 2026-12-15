@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { useParams, Link, Navigate, useLocation } from 'react-router-dom';
 import { Activity, ArrowLeft, CheckCircle2, Layers, Loader2, RefreshCw } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
-import { cmsStore } from '../services/cmsStore';
+import { cmsStore, useCmsVersion } from '../services/cmsStore';
 
 /**
  * Interactive Live Demo Sandbox (`/live-demo/:id`)
@@ -12,6 +12,7 @@ export default function LiveDemoSandbox() {
   const { id } = useParams();
   const { isAuthenticated, loading } = useAuth();
   const location = useLocation();
+  useCmsVersion();
   const [activeTab, setActiveTab] = useState('overview');
   const [counter, setCounter] = useState(142);
 

@@ -7,6 +7,7 @@ from fastapi.responses import JSONResponse
 from .core.config import CORS_ORIGINS
 from .db import init_db
 from .routes.auth import router as auth_router
+from .routes.cms import router as cms_router
 from .routes.demo_requests import router as demo_requests_router
 from .routes.health import router as health_router
 
@@ -46,6 +47,7 @@ app.add_middleware(
 
 app.include_router(health_router)
 app.include_router(auth_router)
+app.include_router(cms_router)
 app.include_router(demo_requests_router)
 
 @app.get("/")

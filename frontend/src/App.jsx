@@ -1,7 +1,8 @@
-import { useState, useCallback } from 'react';
+import { useState, useCallback, useEffect } from 'react';
 import { BrowserRouter, Routes, Route, useLocation, Navigate } from 'react-router-dom';
 import { AnimatePresence } from 'framer-motion';
 import { AuthProvider } from './context/AuthContext';
+import { cmsStore } from './services/cmsStore';
 import IntroAnimation from './components/common/IntroAnimation';
 import ScrollProgress from './components/common/ScrollProgress';
 import CustomCursor from './components/common/CustomCursor';
@@ -82,6 +83,10 @@ function AnimatedRoutes() {
 export default function App() {
   const [showIntro, setShowIntro] = useState(true);
   const handleIntroComplete = useCallback(() => setShowIntro(false), []);
+
+  useEffect(() => {
+    cmsStore.hydrateFromServer();
+  }, []);
 
   return (
     <AuthProvider>

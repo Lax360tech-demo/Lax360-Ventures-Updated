@@ -1,11 +1,16 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useOutletContext } from 'react-router-dom';
 import { Save } from 'lucide-react';
-import { cmsStore } from '../../services/cmsStore';
+import { cmsStore, useCmsVersion } from '../../services/cmsStore';
 
 export default function AdminHomepage() {
   const { notify, adminEmail } = useOutletContext();
+  const cmsVersion = useCmsVersion();
   const [form, setForm] = useState(() => cmsStore.getHomepage());
+
+  useEffect(() => {
+    setForm(cmsStore.getHomepage());
+  }, [cmsVersion]);
 
   const handleSave = (e) => {
     e.preventDefault();

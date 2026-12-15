@@ -1,6 +1,11 @@
-import { cmsStore } from '../../services/cmsStore';
+import { useEffect } from 'react';
+import { cmsStore, useCmsVersion } from '../../services/cmsStore';
 
 export default function AdminLogs() {
+  useCmsVersion();
+  useEffect(() => {
+    cmsStore.hydrateLogsFromServer();
+  }, []);
   const logs = cmsStore.getActivityLogs();
 
   return (

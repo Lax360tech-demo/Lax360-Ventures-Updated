@@ -1,7 +1,12 @@
+import { useSyncExternalStore } from 'react';
 import { FEATURED_DEMOS } from '../data/featuredDemos';
 import { PRODUCTS, PRODUCT_CATEGORIES } from '../data/products';
 import { COMPANY_INFO } from '../data/company';
 import { getSafeDemoUrl } from '../utils/demoLauncher';
+import { INTEGRATION_CONFIG } from '../config/integrationConfig';
+import { getAuthToken } from './authService';
+
+const CMS_BASE = INTEGRATION_CONFIG.cmsEndpoint.replace(/\/$/, '');
 
 const KEYS = {
   demos: 'lax360_cms_featured_demos',
@@ -10,6 +15,13 @@ const KEYS = {
   homepage: 'lax360_cms_homepage',
   demoRequests: 'lax360_ventures_mock_demo_requests',
   logs: 'lax360_cms_activity_logs',
+};
+
+const SERVER_KEY_MAP = {
+  featured_demos: KEYS.demos,
+  products: KEYS.products,
+  categories: KEYS.categories,
+  homepage: KEYS.homepage,
 };
 
 const DEFAULT_HOMEPAGE = {
@@ -22,6 +34,15 @@ const DEFAULT_HOMEPAGE = {
   aboutBody: COMPANY_INFO.extendedOverview,
 };
 
+let version = 0;
+const listeners = new Set();
+let hydratePromise = null;
+
+function notifyListeners() {
+  version += 1;
+  listeners.forEach((fn) => fn());
+}
+
 function readJson(key, fallback) {
   try {
     const raw = localStorage.getItem(key);
@@ -32,7 +53,30 @@ function readJson(key, fallback) {
 }
 
 function writeJson(key, value) {
-  localStorage.setItem(key, JSON.stringify(value));
+  try {
+    localStorage.setItem(key, JSON.stringify(value));
+  } catch {
+    // Ignore storage quota errors
+  }
+  notifyListeners();
+}
+
+async function syncKeyToServer(serverKey, value) {
+  try {
+    const token = getAuthToken();
+    const headers = {
+      'Content-Type': 'application/json',
+      ...(token ? { Authorization: `Bearer ${token}` } : {}),
+    };
+    await fetch(`${CMS_BASE}/state/${serverKey}`, {
+      method: 'PUT',
+      credentials: 'include',
+      headers,
+      body: JSON.stringify({ value }),
+    });
+  } catch {
+    // Keep local cache even if server sync fails
+  }
 }
 
 function addLog(adminEmail, action, affectedRecord, details = '') {
@@ -45,10 +89,86 @@ function addLog(adminEmail, action, affectedRecord, details = '') {
     details,
     createdAt: new Date().toISOString(),
   };
-  writeJson(KEYS.logs, [entry, ...logs].slice(0, 150));
+  const nextLogs = [entry, ...logs].slice(0, 150);
+  writeJson(KEYS.logs, nextLogs);
+  syncKeyToServer('activity_logs', nextLogs);
 }
 
 export const cmsStore = {
+  subscribe(listener) {
+    listeners.add(listener);
+    return () => listeners.delete(listener);
+  },
+  getVersion() {
+    return version;
+  },
+
+  /**
+   * Fetch persisted CMS state from the backend so all devices (desktop & mobile)
+   * stay in sync with admin updates.
+   */
+  async hydrateFromServer() {
+    if (hydratePromise) return hydratePromise;
+    hydratePromise = (async () => {
+      try {
+        const res = await fetch(`${CMS_BASE}/state`, {
+          method: 'GET',
+          credentials: 'include',
+          cache: 'no-store',
+        });
+        if (!res.ok) return false;
+        const data = await res.json();
+        let changed = false;
+
+        Object.entries(SERVER_KEY_MAP).forEach(([serverKey, storageKey]) => {
+          if (data && data[serverKey] !== undefined && data[serverKey] !== null) {
+            const incoming = JSON.stringify(data[serverKey]);
+            let existing = null;
+            try {
+              existing = localStorage.getItem(storageKey);
+            } catch {
+              existing = null;
+            }
+            if (incoming !== existing) {
+              try {
+                localStorage.setItem(storageKey, incoming);
+              } catch {
+                // Ignore storage quota errors
+              }
+              changed = true;
+            }
+          }
+        });
+
+        if (changed) notifyListeners();
+        return true;
+      } catch {
+        return false;
+      } finally {
+        hydratePromise = null;
+      }
+    })();
+    return hydratePromise;
+  },
+
+  async hydrateLogsFromServer() {
+    try {
+      const token = getAuthToken();
+      const res = await fetch(`${CMS_BASE}/logs`, {
+        method: 'GET',
+        credentials: 'include',
+        headers: token ? { Authorization: `Bearer ${token}` } : {},
+      });
+      if (!res.ok) return;
+      const data = await res.json();
+      if (Array.isArray(data?.logs) && data.logs.length > 0) {
+        writeJson(KEYS.logs, data.logs);
+      }
+    } catch {
+      // Ignore if offline
+    }
+  },
+
   // Featured Live Web Showcases (Home Page)
   getFeaturedDemos() {
     const stored = readJson(KEYS.demos, null);
@@ -75,7 +195,9 @@ export const cmsStore = {
       demoUrl: safe,
       highlights: Array.isArray(demo.highlights) ? demo.highlights : [],
     };
-    writeJson(KEYS.demos, [...list, newItem]);
+    const next = [...list, newItem];
+    writeJson(KEYS.demos, next);
+    syncKeyToServer('featured_demos', next);
     addLog(adminEmail, 'LIVE_DEMO_ADDED', newItem.name, `URL: ${safe}`);
     return newItem;
   },
@@ -85,15 +207,15 @@ export const cmsStore = {
     const list = this.getFeaturedDemos();
     const updated = list.map((d) => (d.id === id ? { ...d, ...updates, demoUrl: safe } : d));
     writeJson(KEYS.demos, updated);
+    syncKeyToServer('featured_demos', updated);
     addLog(adminEmail, 'LIVE_DEMO_UPDATED', updates.name || id, `URL: ${safe}`);
   },
   deleteFeaturedDemo(id, adminEmail) {
     const list = this.getFeaturedDemos();
     const target = list.find((d) => d.id === id);
-    writeJson(
-      KEYS.demos,
-      list.filter((d) => d.id !== id)
-    );
+    const next = list.filter((d) => d.id !== id);
+    writeJson(KEYS.demos, next);
+    syncKeyToServer('featured_demos', next);
     addLog(adminEmail, 'LIVE_DEMO_DELETED', target?.name || id);
   },
 
@@ -122,7 +244,9 @@ export const cmsStore = {
       benefits: prod.benefits || ['Streamlines daily operations', 'Built for scalability'],
       suitableFor: prod.suitableFor || ['SMEs', 'Enterprises'],
     };
-    writeJson(KEYS.products, [newItem, ...list]);
+    const next = [newItem, ...list];
+    writeJson(KEYS.products, next);
+    syncKeyToServer('products', next);
     addLog(adminEmail, 'SOFTWARE_ADDED', `${newItem.code} (${newItem.name})`, newItem.category);
     return newItem;
   },
@@ -133,15 +257,15 @@ export const cmsStore = {
     const list = this.getProducts();
     const updated = list.map((p) => (p.id === id ? { ...p, ...updates } : p));
     writeJson(KEYS.products, updated);
+    syncKeyToServer('products', updated);
     addLog(adminEmail, 'SOFTWARE_UPDATED', updates.name || id, updates.category || '');
   },
   deleteProduct(id, adminEmail) {
     const list = this.getProducts();
     const target = list.find((p) => p.id === id);
-    writeJson(
-      KEYS.products,
-      list.filter((p) => p.id !== id)
-    );
+    const next = list.filter((p) => p.id !== id);
+    writeJson(KEYS.products, next);
+    syncKeyToServer('products', next);
     addLog(adminEmail, 'SOFTWARE_DELETED', target ? `${target.code} (${target.name})` : id);
   },
 
@@ -159,7 +283,9 @@ export const cmsStore = {
     if (list.some((c) => c.toLowerCase() === trimmed.toLowerCase())) {
       throw new Error('Category already exists');
     }
-    writeJson(KEYS.categories, [...list, trimmed]);
+    const next = [...list, trimmed];
+    writeJson(KEYS.categories, next);
+    syncKeyToServer('categories', next);
     addLog(adminEmail, 'CATEGORY_ADDED', trimmed);
   },
   updateCategory(oldName, newName, adminEmail) {
@@ -167,11 +293,13 @@ export const cmsStore = {
     if (!trimmed) throw new Error('Category name is required');
     const list = this.getCategories().map((c) => (c === oldName ? trimmed : c));
     writeJson(KEYS.categories, list);
+    syncKeyToServer('categories', list);
     // Sync products
     const prods = this.getProducts().map((p) =>
       p.category === oldName ? { ...p, category: trimmed } : p
     );
     writeJson(KEYS.products, prods);
+    syncKeyToServer('products', prods);
     addLog(adminEmail, 'CATEGORY_UPDATED', trimmed, `Renamed from "${oldName}"`);
   },
   deleteCategory(name, adminEmail) {
@@ -180,10 +308,9 @@ export const cmsStore = {
     if (count > 0) {
       throw new Error(`Cannot delete "${name}" while ${count} products are assigned to it.`);
     }
-    writeJson(
-      KEYS.categories,
-      this.getCategories().filter((c) => c !== name)
-    );
+    const next = this.getCategories().filter((c) => c !== name);
+    writeJson(KEYS.categories, next);
+    syncKeyToServer('categories', next);
     addLog(adminEmail, 'CATEGORY_DELETED', name);
   },
 
@@ -194,6 +321,7 @@ export const cmsStore = {
   updateHomepage(updates, adminEmail) {
     const next = { ...this.getHomepage(), ...updates };
     writeJson(KEYS.homepage, next);
+    syncKeyToServer('homepage', next);
     addLog(adminEmail, 'HOMEPAGE_UPDATED', 'Homepage Hero & About');
     return next;
   },
@@ -220,3 +348,7 @@ export const cmsStore = {
     return readJson(KEYS.logs, []);
   },
 };
+
+export function useCmsVersion() {
+  return useSyncExternalStore(cmsStore.subscribe, cmsStore.getVersion);
+}

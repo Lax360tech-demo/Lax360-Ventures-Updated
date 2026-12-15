@@ -5,7 +5,7 @@ import { Search, SlidersHorizontal, X, ChevronLeft, ChevronRight, Globe, ArrowUp
 import { PageShell, RevealText, EASE_LUSION } from '../components/common/MotionPrimitives';
 import ProductCard from '../components/products/ProductCard';
 import { useAuth } from '../context/AuthContext';
-import { cmsStore } from '../services/cmsStore';
+import { cmsStore, useCmsVersion } from '../services/cmsStore';
 import { openLiveDemoUrl } from '../utils/demoLauncher';
 
 const PAGE_SIZE = 12;
@@ -31,9 +31,10 @@ export default function Products() {
   const [sortBy, setSortBy] = useState('featured');
   const [currentPage, setCurrentPage] = useState(1);
 
-  const allProducts = useMemo(() => cmsStore.getProducts(), []);
-  const featuredDemos = useMemo(() => cmsStore.getFeaturedDemos(), []);
-  const categories = useMemo(() => ['All Categories', ...cmsStore.getCategories()], []);
+  const cmsVersion = useCmsVersion();
+  const allProducts = useMemo(() => cmsStore.getProducts(), [cmsVersion]);
+  const featuredDemos = useMemo(() => cmsStore.getFeaturedDemos(), [cmsVersion]);
+  const categories = useMemo(() => ['All Categories', ...cmsStore.getCategories()], [cmsVersion]);
 
   const filteredProducts = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();

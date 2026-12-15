@@ -15,10 +15,11 @@ import KineticMarquee from '../components/home/KineticMarquee';
 import LiveWebShowcase from '../components/home/LiveWebShowcase';
 import ProductEcosystemCarousel from '../components/home/ProductEcosystemCarousel';
 import InteractiveServicesSection from '../components/services/InteractiveServicesSection';
-import { cmsStore } from '../services/cmsStore';
+import { cmsStore, useCmsVersion } from '../services/cmsStore';
 import { COMPANY_INFO } from '../data/company';
 
 export default function Home() {
+  const cmsVersion = useCmsVersion();
   const [heroGlow, setHeroGlow] = useState({ x: 50, y: 35 });
   const hp = cmsStore.getHomepage();
   const featuredDemos = cmsStore.getFeaturedDemos();

@@ -11,7 +11,7 @@ import {
 import { PageShell, FadeUp } from '../components/common/MotionPrimitives';
 import DarkSpotlightCard from '../components/common/DarkSpotlightCard';
 import ProductThumbnail from '../components/products/ProductThumbnail';
-import { cmsStore } from '../services/cmsStore';
+import { cmsStore, useCmsVersion } from '../services/cmsStore';
 import { useAuth } from '../context/AuthContext';
 import { getSafeDemoUrl, openLiveDemoUrl } from '../utils/demoLauncher';
 
@@ -19,6 +19,7 @@ export default function ProductDetails() {
   const { id } = useParams();
   const navigate = useNavigate();
   const { isAuthenticated } = useAuth();
+  useCmsVersion();
 
   const product = cmsStore.getProducts().find((p) => p.id === id);
 
