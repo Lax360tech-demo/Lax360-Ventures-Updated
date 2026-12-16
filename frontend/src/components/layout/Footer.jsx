@@ -51,11 +51,6 @@ export default function Footer() {
                   Request Demo
                 </Link>
               </li>
-              <li>
-                <Link to="/admin" className="text-[#1B4332] font-medium hover:underline transition-colors">
-                  Admin Panel
-                </Link>
-              </li>
             </ul>
           </div>
 

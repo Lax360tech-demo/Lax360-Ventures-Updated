@@ -18,9 +18,9 @@ const DEFAULT_CATEGORIES = PRODUCT_CATEGORIES.filter((c) => c !== 'All Categorie
 
 export const DEFAULT_HOMEPAGE = {
   heroBadge: `LAX360 Pvt Ltd · ${COMPANY_INFO.tagline}`,
-  heroHeading: 'Purpose-built software systems and IT solutions for modern businesses.',
+  heroHeading: 'Purpose-built software systems for modern businesses.',
   heroSubtitle: COMPANY_INFO.description,
-  heroQuote: 'Build. Automate. Grow. — Software, AI, and Digital Transformation under one accountable IT team.',
+  heroQuote: '',
   heroPrimaryCta: 'Explore Solutions',
   heroPrimaryCtaUrl: '/products',
   heroSecondaryCta: 'Request a Demo',

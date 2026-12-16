@@ -215,8 +215,14 @@ export default function AdminLiveDemos() {
       )}
 
       {modalOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4 backdrop-blur-sm">
-          <div className="w-full max-w-lg max-h-[92vh] overflow-y-auto rounded-2xl border border-[#E5E2DA] bg-white p-6 shadow-2xl">
+        <div
+          onClick={() => !saving && setModalOpen(false)}
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4 backdrop-blur-sm"
+        >
+          <div
+            onClick={(e) => e.stopPropagation()}
+            className="w-full max-w-lg max-h-[92vh] overflow-y-auto rounded-2xl border border-[#E5E2DA] bg-white p-6 shadow-2xl"
+          >
             <div className="flex items-center justify-between border-b border-[#F0EDE6] pb-3">
               <h2 className="font-editorial text-2xl">
                 {editingId ? 'Edit Live Web Showcase' : 'Add Live Web Showcase'}

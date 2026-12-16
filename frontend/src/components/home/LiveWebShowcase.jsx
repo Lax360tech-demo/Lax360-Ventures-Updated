@@ -51,10 +51,12 @@ export default function LiveWebShowcase({ demos = [], title, description }) {
             </span>
             <RevealText>
               <h2 className="mt-3 font-editorial text-4xl sm:text-5xl font-normal text-[#141413]">
-                {title || (
+                {!title || title === 'Experience Our Web Systems. Live.' ? (
                   <>
                     Experience Our Web Systems. <span className="italic text-[#1B4332]">Live.</span>
                   </>
+                ) : (
+                  title
                 )}
               </h2>
             </RevealText>

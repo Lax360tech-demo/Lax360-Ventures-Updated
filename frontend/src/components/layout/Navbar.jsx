@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { Link, NavLink, useNavigate } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Menu, X, User, LogOut, ChevronRight, ArrowUpRight, Shield } from 'lucide-react';
@@ -19,11 +19,38 @@ export default function Navbar() {
   const [accountMenuOpen, setAccountMenuOpen] = useState(false);
   const { user, isAuthenticated, isAdmin, logout } = useAuth();
   const navigate = useNavigate();
+  const headerRef = useRef(null);
+  const accountMenuRef = useRef(null);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 16);
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
+  }, []);
+
+  useEffect(() => {
+    const handlePointerDown = (event) => {
+      if (accountMenuRef.current && !accountMenuRef.current.contains(event.target)) {
+        setAccountMenuOpen(false);
+      }
+      if (headerRef.current && !headerRef.current.contains(event.target)) {
+        setMobileOpen(false);
+      }
+    };
+    const handleKeyDown = (event) => {
+      if (event.key === 'Escape') {
+        setAccountMenuOpen(false);
+        setMobileOpen(false);
+      }
+    };
+    document.addEventListener('mousedown', handlePointerDown);
+    document.addEventListener('touchstart', handlePointerDown);
+    document.addEventListener('keydown', handleKeyDown);
+    return () => {
+      document.removeEventListener('mousedown', handlePointerDown);
+      document.removeEventListener('touchstart', handlePointerDown);
+      document.removeEventListener('keydown', handleKeyDown);
+    };
   }, []);
 
   const handleLogout = async () => {
@@ -35,6 +62,7 @@ export default function Navbar() {
 
   return (
     <header
+      ref={headerRef}
       className={`sticky top-0 z-50 backdrop-blur-md transition-all duration-300 ${
         scrolled
           ? 'glass-nav border-b border-[#E5E2DA]/90 shadow-[0_1px_12px_rgba(20,20,19,0.04)]'
@@ -78,7 +106,7 @@ export default function Navbar() {
 
         <div className="hidden md:flex flex-1 items-center justify-end gap-3">
           {isAuthenticated ? (
-            <div className="relative">
+            <div ref={accountMenuRef} className="relative">
               <button
                 type="button"
                 onClick={() => setAccountMenuOpen((prev) => !prev)}
@@ -118,18 +146,10 @@ export default function Navbar() {
                         <ArrowUpRight className="w-3.5 h-3.5" />
                       </Link>
                     )}
-                    <Link
-                      to="/request-demo"
-                      onClick={() => setAccountMenuOpen(false)}
-                      className="mt-1 flex items-center justify-between rounded-lg px-3 py-2 text-[13px] text-[#141413] hover:bg-[#FAF9F6]"
-                    >
-                      <span>Request Software Demo</span>
-                      <ArrowUpRight className="w-3.5 h-3.5 text-[#57544F]" />
-                    </Link>
                     <button
                       type="button"
                       onClick={handleLogout}
-                      className="flex w-full items-center gap-2 rounded-lg px-3 py-2 text-[13px] text-red-700 hover:bg-red-50/70"
+                      className="mt-1 flex w-full items-center gap-2 rounded-lg px-3 py-2 text-[13px] text-red-700 hover:bg-red-50/70"
                     >
                       <LogOut className="w-3.5 h-3.5" />
                       <span>Sign Out</span>

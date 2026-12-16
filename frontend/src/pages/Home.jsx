@@ -78,7 +78,7 @@ export default function Home() {
                   initial={{ opacity: 0, y: 12 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.65, delay: 0.12, ease: EASE_LUSION }}
-                  className="mt-5 border-l-2 border-[#1B4332] pl-4 font-editorial text-lg sm:text-xl italic text-[#1B4332]"
+                  className="mt-5 border-l-2 border-[#1B4332] pl-4 text-sm sm:text-base italic text-[#1B4332]"
                 >
                   &ldquo;{hp.heroQuote}&rdquo;
                 </motion.blockquote>
