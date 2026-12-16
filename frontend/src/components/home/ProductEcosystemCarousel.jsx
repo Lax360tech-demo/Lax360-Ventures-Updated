@@ -10,7 +10,7 @@ const textureCache = new Map();
 
 /**
  * Renders a crisp 4:5 portrait architectural card texture for WebGL.
- * Cached by product id + name + tone so 64 cards render once with zero CORS issues.
+ * Cached by product id + name + tone so cards render once with zero CORS issues.
  */
 function buildProductCardTexture(product, index) {
   const key = `${product.id}:${product.code}:${product.tone || ''}`;
@@ -125,7 +125,7 @@ function buildProductCardTexture(product, index) {
   // Category label
   ctx.fillStyle = 'rgba(243, 237, 228, 0.6)';
   ctx.font = '500 12px "JetBrains Mono", monospace';
-  ctx.fillText((product.category || 'ENTERPRISE').toUpperCase(), 28, 330);
+  ctx.fillText((product.category || 'IT SOLUTIONS').toUpperCase(), 28, 330);
 
   // Wrapped Product Title
   ctx.fillStyle = '#FAF9F6';
@@ -225,28 +225,28 @@ export default function ProductEcosystemCarousel() {
 
   return (
     <section
-      id="ecosystem-64"
+      id="ecosystem-showcase"
       className="relative border-b border-[#E5E2DA] bg-gradient-to-b from-[#FAF9F6] via-[#F7F5EF] to-[#F2F0EA] text-[#141413]"
     >
       {/* Dedicated Top Header & Filter Bar */}
       <div className="mx-auto max-w-7xl px-5 pt-8 pb-3 sm:px-8 sm:pt-10 lg:px-10">
         <div className="mx-auto flex max-w-2xl flex-col items-center text-center">
           <span className="font-mono text-[11px] uppercase tracking-[0.22em] text-[#1B4332]">
-            LAX360 · {allProducts.length} Web Platforms
+            LAX360 Private Limited · IT &amp; Software Solutions
           </span>
           <h1 className="mt-2 font-editorial text-3xl sm:text-4xl lg:text-[2.75rem] font-normal leading-[1.08] text-[#141413]">
-            Enterprise Software Ecosystem
+            Digital &amp; Software Ecosystem
           </h1>
 
           {/* Search Input */}
           <div className="mt-5 w-full max-w-md">
-            <label htmlFor="home-64-search" className="sr-only">
-              Search 64 software platforms
+            <label htmlFor="home-platform-search" className="sr-only">
+              Search software platforms
             </label>
             <div className="relative flex items-center">
               <Search className="pointer-events-none absolute left-4 h-4 w-4 text-[#8A867E]" />
               <input
-                id="home-64-search"
+                id="home-platform-search"
                 type="text"
                 value={query}
                 onChange={(e) => {
@@ -291,7 +291,7 @@ export default function ProductEcosystemCarousel() {
                     : 'border-[#E5E2DA] bg-white text-[#57544F] hover:border-[#141413]/30 hover:text-[#141413]'
                 }`}
               >
-                {cat === 'All Categories' ? `All (${allProducts.length})` : cat.replace(' Management', '')}
+                {cat === 'All Categories' ? 'All Solutions' : cat.replace(' Management', '')}
               </button>
             );
           })}
@@ -302,7 +302,7 @@ export default function ProductEcosystemCarousel() {
       {slides.length > 0 ? (
         <CurvedLensCarousel
           slides={slides}
-          label={`LAX360 · ${filteredProducts.length} Web Platforms`}
+          label="LAX360 · Software Platforms"
           height="clamp(310px, 46vh, 450px)"
           background="transparent"
           ink="#141413"
@@ -315,7 +315,7 @@ export default function ProductEcosystemCarousel() {
           <Search className="h-7 w-7 text-[#1B4332]" />
           <p className="mt-3 font-editorial text-2xl text-[#141413]">No matching platforms found</p>
           <p className="mt-1.5 text-sm text-[#57544F]">
-            Try searching another keyword or reset the category filter to browse all 64 platforms.
+            Try searching another keyword or reset the category filter to browse all software platforms.
           </p>
           <button
             type="button"

@@ -16,10 +16,10 @@ export default function AdminCategories() {
 
   const reload = () => setCategories(cmsStore.getCategories());
 
-  const handleAdd = (e) => {
+  const handleAdd = async (e) => {
     e.preventDefault();
     try {
-      cmsStore.addCategory(newName, adminEmail);
+      await cmsStore.addCategory(newName, adminEmail);
       setNewName('');
       notify('Category added');
       reload();
@@ -28,9 +28,9 @@ export default function AdminCategories() {
     }
   };
 
-  const handleSaveEdit = () => {
+  const handleSaveEdit = async () => {
     try {
-      cmsStore.updateCategory(editing.oldName, editing.newName, adminEmail);
+      await cmsStore.updateCategory(editing.oldName, editing.newName, adminEmail);
       setEditing(null);
       notify('Category updated');
       reload();
@@ -39,9 +39,9 @@ export default function AdminCategories() {
     }
   };
 
-  const handleDelete = (name) => {
+  const handleDelete = async (name) => {
     try {
-      cmsStore.deleteCategory(name, adminEmail);
+      await cmsStore.deleteCategory(name, adminEmail);
       notify(`Deleted category "${name}"`);
       reload();
     } catch (err) {

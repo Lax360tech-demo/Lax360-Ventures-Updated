@@ -33,7 +33,7 @@ export default function Footer() {
               </li>
               <li>
                 <Link to="/products" className="text-[#57544F] hover:text-[#141413] transition-colors">
-                  Products (64)
+                  Software Solutions
                 </Link>
               </li>
               <li>

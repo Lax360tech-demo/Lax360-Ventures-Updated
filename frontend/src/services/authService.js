@@ -4,10 +4,33 @@ export const BACKEND_OFFLINE_ERROR =
   'Unable to connect to the authentication server. Please start the backend and try again.';
 
 const AUTH_BASE = INTEGRATION_CONFIG.authEndpoint.replace(/\/$/, '');
-let inMemoryToken = null;
+const TOKEN_STORAGE_KEY = 'lax360_access_token';
+
+function readStoredToken() {
+  try {
+    return sessionStorage.getItem(TOKEN_STORAGE_KEY) || null;
+  } catch {
+    return null;
+  }
+}
+
+let inMemoryToken = readStoredToken();
+
+function setAuthToken(token) {
+  inMemoryToken = token || null;
+  try {
+    if (inMemoryToken) {
+      sessionStorage.setItem(TOKEN_STORAGE_KEY, inMemoryToken);
+    } else {
+      sessionStorage.removeItem(TOKEN_STORAGE_KEY);
+    }
+  } catch {
+    // Ignore storage errors
+  }
+}
 
 export function getAuthToken() {
-  return inMemoryToken;
+  return inMemoryToken || readStoredToken();
 }
 
 function extractErrorMessage(data, fallback = 'Authentication request failed.') {
@@ -22,7 +45,8 @@ function extractErrorMessage(data, fallback = 'Authentication request failed.') 
 
 async function authFetch(path, options = {}) {
   let res;
-  const authHeaders = inMemoryToken ? { Authorization: `Bearer ${inMemoryToken}` } : {};
+  const token = getAuthToken();
+  const authHeaders = token ? { Authorization: `Bearer ${token}` } : {};
   try {
     res = await fetch(`${AUTH_BASE}${path}`, {
       credentials: 'include',
@@ -67,7 +91,7 @@ export const authService = {
         password,
       }),
     });
-    inMemoryToken = data.access_token || null;
+    setAuthToken(data.access_token || null);
     return data.user;
   },
 
@@ -82,7 +106,7 @@ export const authService = {
         profileData: profileData || {},
       }),
     });
-    inMemoryToken = data.access_token || null;
+    setAuthToken(data.access_token || null);
     return data.user;
   },
 
@@ -90,7 +114,10 @@ export const authService = {
     try {
       const data = await authFetch('/me', { method: 'GET' });
       return data.user || null;
-    } catch {
+    } catch (err) {
+      if (err?.status === 401) {
+        setAuthToken(null);
+      }
       return null;
     }
   },
@@ -106,7 +133,7 @@ export const authService = {
     } catch {
       // Clear client state even if backend is unreachable during logout
     } finally {
-      inMemoryToken = null;
+      setAuthToken(null);
     }
   },
 

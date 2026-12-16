@@ -32,7 +32,7 @@ const BUSINESS_TYPES = [
   'Restaurant, Cafe & Hotel',
   'Education & Training Institute',
   'Manufacturing & Export',
-  'IT / SaaS / Service Enterprise',
+  'IT / SaaS / Technology Services',
   'Other Business',
 ];
 
@@ -247,7 +247,7 @@ export default function RequestDemo() {
                   {...register('selectedProduct')}
                   className="w-full rounded-xl border border-[#D6D2C9] bg-[#FAF9F6] px-4 py-2.5 text-sm text-[#141413] focus:border-[#1B4332] focus:bg-white focus:outline-none"
                 >
-                  <optgroup label="LAX360 Software Products (64)">
+                  <optgroup label="LAX360 Software Solutions">
                     {PRODUCTS.map((p) => (
                       <option key={p.id} value={p.name}>
                         [{p.code}] {p.name} — {p.category}

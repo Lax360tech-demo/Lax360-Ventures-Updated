@@ -10,7 +10,7 @@ import { getSafeDemoUrl, openLiveDemoUrl } from '../../utils/demoLauncher';
  * Opens each demo's own dedicated URL in a new tab when authenticated,
  * otherwise redirects to /login.
  */
-export default function LiveWebShowcase({ demos = [] }) {
+export default function LiveWebShowcase({ demos = [], title, description }) {
   const { isAuthenticated } = useAuth();
   const navigate = useNavigate();
 
@@ -51,12 +51,16 @@ export default function LiveWebShowcase({ demos = [] }) {
             </span>
             <RevealText>
               <h2 className="mt-3 font-editorial text-4xl sm:text-5xl font-normal text-[#141413]">
-                Experience Our Web Systems. <span className="italic text-[#1B4332]">Live.</span>
+                {title || (
+                  <>
+                    Experience Our Web Systems. <span className="italic text-[#1B4332]">Live.</span>
+                  </>
+                )}
               </h2>
             </RevealText>
             <p className="mt-3 max-w-xl text-sm sm:text-base text-[#57544F]">
-              Select any featured showcase below to inspect its architecture and launch its
-              dedicated live website in a new browser tab.
+              {description ||
+                'Select any featured showcase below to inspect its architecture and launch its dedicated live website in a new browser tab.'}
             </p>
           </div>
           <div className="inline-flex items-center gap-2 rounded-full border border-[#E5E2DA] bg-[#FAF9F6] px-4 py-1.5 text-xs text-[#57544F]">
@@ -75,6 +79,16 @@ export default function LiveWebShowcase({ demos = [] }) {
                 className="flex flex-col justify-between rounded-2xl border border-[#E5E2DA] bg-[#FAF9F6] p-6 transition-all duration-300 hover:border-[#1B4332]/40 hover:bg-white hover:shadow-[0_10px_28px_rgba(20,20,19,0.05)]"
               >
                 <div>
+                  {demo.imageUrl && (
+                    <div className="mb-4 overflow-hidden rounded-xl border border-[#E5E2DA] bg-white aspect-[16/9]">
+                      <img
+                        src={demo.imageUrl}
+                        alt={demo.name}
+                        loading="lazy"
+                        className="h-full w-full object-cover"
+                      />
+                    </div>
+                  )}
                   <div className="flex items-center gap-2">
                     <span className="font-mono text-[11px] text-[#8A867E]">0{idx + 1}</span>
                     <span className="font-mono text-[10.5px] uppercase tracking-[0.14em] text-[#1B4332]">
@@ -122,17 +136,17 @@ export default function LiveWebShowcase({ demos = [] }) {
           })}
         </div>
 
-        {/* View More -> 64 Products Catalogue */}
+        {/* View More -> Software Solutions Catalogue */}
         <FadeUp delay={0.15} className="mt-14 flex flex-col items-center text-center">
           <p className="text-sm text-[#57544F] mb-5">
-            Looking for our 64 industry-specific software products?
+            Looking for industry-specific software solutions and custom web applications?
           </p>
           <MagneticWrap>
             <Link
               to="/products"
               className="group inline-flex items-center gap-2 rounded-full border border-[#141413] bg-transparent px-7 py-3.5 text-sm font-medium text-[#141413] transition hover:bg-[#141413] hover:text-white"
             >
-              <span>View More — Explore 64 Software Products</span>
+              <span>View More — Explore Software Solutions</span>
               <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
             </Link>
           </MagneticWrap>

@@ -106,7 +106,7 @@ export default function Products() {
           <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
             <div>
               <span className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#1B4332]">
-                Software Portfolio · {allProducts.length} Products
+                Software Portfolio · IT Solutions
               </span>
               <RevealText>
                 <h1 className="mt-3 font-editorial text-4xl sm:text-5xl font-normal text-[#141413]">
@@ -114,9 +114,9 @@ export default function Products() {
                 </h1>
               </RevealText>
               <p className="mt-4 max-w-2xl text-sm sm:text-base text-[#57544F] leading-relaxed">
-                Browse all {allProducts.length} industry-focused software solutions across
-                healthcare, retail, hospitality, education, and enterprise operations. Sign in to
-                request a guided private software demonstration.
+                Browse our industry-focused software solutions across healthcare, retail,
+                hospitality, education, and business operations. Sign in to request a guided
+                private software demonstration.
               </p>
             </div>
 

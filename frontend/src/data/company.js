@@ -3,16 +3,16 @@
  */
 export const COMPANY_INFO = {
   name: 'LAX360 Ventures',
-  legalName: 'LAX360 Pvt Ltd',
+  legalName: 'LAX360 Private Limited',
   tagline: 'BUILD. AUTOMATE. GROW.',
-  philosophy: '360° Execution — Software, AI, Automation, and Digital Growth under one accountable team.',
+  philosophy: '360° Execution — Software Development, AI Automation, Cloud Solutions, and IT Consulting under one accountable team.',
   website: 'https://lax360.in',
   email: 'admin@lax360.in',
   secondaryEmail: 'lax360tech@gmail.com',
   description:
-    'LAX360 is an integrated technology and digital growth company that brings together custom software engineering, artificial intelligence, workflow automation, digital marketing, and technical education to deliver practical, purpose-driven systems for modern businesses.',
+    'LAX360 Private Limited is an IT company specializing in custom software development, web application development, AI & automation solutions, cloud & technology solutions, and business process digitization for modern organizations.',
   extendedOverview:
-    'Operating across Salem, Bangalore, and Mumbai, LAX360 builds, owns, and deploys scalable software platforms alongside tailored enterprise engineering. From healthcare and retail operations to AI-powered internal workflows, our 64-product ecosystem is engineered for reliability, speed, and measurable business outcomes.',
+    'Operating across Salem, Bangalore, and Mumbai, LAX360 Private Limited architects, builds, and deploys scalable software platforms alongside tailored IT consulting and digital transformation. From healthcare and retail operations to AI-powered internal workflows, our technology solutions are engineered for reliability, speed, and measurable business outcomes.',
   offices: [
     {
       city: 'Salem',
@@ -28,7 +28,7 @@ export const COMPANY_INFO = {
     },
     {
       city: 'Mumbai',
-      label: 'Enterprise Office',
+      label: 'Regional Tech Office',
       address: 'Level 4, Dynasty Business Park, Andheri–Kurla Road, A-Wing, J. B. Nagar, Andheri East, Mumbai, Maharashtra – 400059',
       phones: ['+91 95666 05272'],
     },

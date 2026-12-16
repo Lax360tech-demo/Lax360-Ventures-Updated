@@ -4,7 +4,7 @@ from fastapi import FastAPI, Request
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 
-from .core.config import CORS_ORIGINS
+from .core.config import CORS_ORIGINS, CORS_ORIGIN_REGEX
 from .db import init_db
 from .routes.auth import router as auth_router
 from .routes.cms import router as cms_router
@@ -40,6 +40,7 @@ async def httpx_error_handler(_request: Request, exc: httpx.HTTPError):
 app.add_middleware(
     CORSMiddleware,
     allow_origins=CORS_ORIGINS,
+    allow_origin_regex=CORS_ORIGIN_REGEX,
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],

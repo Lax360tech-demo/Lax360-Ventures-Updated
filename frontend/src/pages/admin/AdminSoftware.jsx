@@ -63,7 +63,7 @@ export default function AdminSoftware() {
     setModalOpen(true);
   };
 
-  const handleSave = (e) => {
+  const handleSave = async (e) => {
     e.preventDefault();
     const payload = {
       name: form.name,
@@ -80,24 +80,28 @@ export default function AdminSoftware() {
 
     try {
       if (editingId) {
-        cmsStore.updateProduct(editingId, payload, adminEmail);
+        await cmsStore.updateProduct(editingId, payload, adminEmail);
         notify('Software product updated');
       } else {
-        cmsStore.addProduct(payload, adminEmail);
+        await cmsStore.addProduct(payload, adminEmail);
         notify('Software product added');
       }
       setModalOpen(false);
       reload();
     } catch (err) {
-      notify(err.message, 'error');
+      notify(err.message || 'Failed to save product', 'error');
     }
   };
 
-  const handleDelete = (p) => {
+  const handleDelete = async (p) => {
     if (!window.confirm(`Delete "${p.name}" (${p.code})?`)) return;
-    cmsStore.deleteProduct(p.id, adminEmail);
-    notify(`Deleted "${p.name}"`);
-    reload();
+    try {
+      await cmsStore.deleteProduct(p.id, adminEmail);
+      notify(`Deleted "${p.name}"`);
+      reload();
+    } catch (err) {
+      notify(err.message || 'Failed to delete product', 'error');
+    }
   };
 
   return (

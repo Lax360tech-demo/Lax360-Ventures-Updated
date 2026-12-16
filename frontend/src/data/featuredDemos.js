@@ -8,10 +8,11 @@ export const FEATURED_DEMOS = [
   {
     id: 'corporate-ecosystem',
     name: 'LAX360 Corporate Ecosystem',
-    category: 'Enterprise Web Platform',
+    category: 'Business Web Platform',
     shortDescription:
       'Interactive multi-branch corporate digital platform showcasing integrated software engineering, AI automation, and live operations telemetry.',
     demoUrl: '/live-demo/corporate-ecosystem',
+    imageUrl: '',
     accentColor: '#1B4332',
     previewType: 'corporate',
     highlights: ['Multi-branch architecture', 'Editorial typography', '360° service showcase'],

@@ -33,7 +33,7 @@ export default function Home() {
 
   return (
     <PageShell>
-      {/* PRIMARY HERO: 64-WEB 3D CURVED LENS CAROUSEL */}
+      {/* PRIMARY HERO: 3D CURVED LENS CAROUSEL */}
       <ProductEcosystemCarousel />
 
       {/* KINETIC MARQUEE */}
@@ -73,11 +73,22 @@ export default function Home() {
                 </h2>
               </RevealText>
 
+              {hp.heroQuote && (
+                <motion.blockquote
+                  initial={{ opacity: 0, y: 12 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.65, delay: 0.12, ease: EASE_LUSION }}
+                  className="mt-5 border-l-2 border-[#1B4332] pl-4 font-editorial text-lg sm:text-xl italic text-[#1B4332]"
+                >
+                  &ldquo;{hp.heroQuote}&rdquo;
+                </motion.blockquote>
+              )}
+
               <motion.p
                 initial={{ opacity: 0, y: 16 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.7, delay: 0.18, ease: EASE_LUSION }}
-                className="mt-7 max-w-2xl text-base sm:text-lg leading-relaxed text-[#57544F]"
+                className="mt-6 max-w-2xl text-base sm:text-lg leading-relaxed text-[#57544F]"
               >
                 {hp.heroSubtitle}
               </motion.p>
@@ -90,7 +101,7 @@ export default function Home() {
               >
                 <MagneticWrap>
                   <Link
-                    to="/products"
+                    to={hp.heroPrimaryCtaUrl || '/products'}
                     className="group inline-flex items-center gap-2 rounded-full bg-[#1B4332] px-6 py-3.5 text-sm font-medium text-white transition hover:bg-[#122E22] shadow-sm"
                   >
                     <span>{hp.heroPrimaryCta}</span>
@@ -100,7 +111,7 @@ export default function Home() {
 
                 <MagneticWrap strength={0.16}>
                   <Link
-                    to="/request-demo"
+                    to={hp.heroSecondaryCtaUrl || '/request-demo'}
                     className="inline-flex items-center gap-2 rounded-full border border-[#D6D2C9] bg-white px-6 py-3.5 text-sm font-medium text-[#141413] transition hover:border-[#141413]/40"
                   >
                     <span>{hp.heroSecondaryCta}</span>
@@ -123,11 +134,11 @@ export default function Home() {
                 <div className="space-y-4">
                   <div className="rounded-xl border border-[#E5E2DA]/80 bg-[#FAF9F6] p-4">
                     <div className="text-sm font-semibold text-[#141413]">
-                      Enterprise Software Suites
+                      Custom Software &amp; Web Applications
                     </div>
                     <p className="mt-1 text-xs leading-relaxed text-[#57544F]">
-                      Production-ready modules across healthcare, retail POS, hospitality, and
-                      multi-branch operations.
+                      Production-ready business systems across healthcare, retail POS, hospitality,
+                      and multi-branch operations.
                     </p>
                   </div>
                   <div className="rounded-xl border border-[#E5E2DA]/80 bg-[#FAF9F6] p-4">
@@ -161,10 +172,10 @@ export default function Home() {
           >
             <div>
               <div className="font-editorial text-3xl sm:text-4xl text-[#141413]">
-                <AnimatedCounter value={cmsStore.getProducts().length} />
+                <AnimatedCounter value={100} suffix="%" />
               </div>
               <div className="mt-1 text-xs font-mono uppercase tracking-[0.14em] text-[#8A867E]">
-                Software Solutions
+                Custom-Engineered IT
               </div>
             </div>
             <div>
@@ -196,7 +207,11 @@ export default function Home() {
       </section>
 
       {/* A & B. UNIQUE SPLIT-STAGE LIVE WEB SHOWCASE + VIEW MORE */}
-      <LiveWebShowcase demos={featuredDemos} />
+      <LiveWebShowcase
+        demos={featuredDemos}
+        title={hp.liveWebTitle}
+        description={hp.liveWebDescription}
+      />
 
       {/* C. COMPANY OVERVIEW */}
       <section className="border-b border-[#E5E2DA] bg-[#FAF9F6] py-14 sm:py-18 text-[#141413]">
@@ -227,7 +242,7 @@ export default function Home() {
                       Private Software Demonstrations
                     </h3>
                     <p className="mt-1.5 text-xs leading-relaxed text-[#57544F]">
-                      Every enterprise software product is demonstrated in a guided, authenticated
+                      Every software solution is demonstrated in a guided, authenticated
                       session tailored to your business workflow.
                     </p>
                   </div>
@@ -255,7 +270,11 @@ export default function Home() {
       </section>
 
       {/* D. SERVICES OVERVIEW */}
-      <InteractiveServicesSection isOverview={true} />
+      <InteractiveServicesSection
+        isOverview={true}
+        title={hp.servicesTitle}
+        description={hp.servicesDescription}
+      />
 
       {/* E. FINAL CTA */}
       <section className="relative overflow-hidden bg-white py-14 sm:py-16 text-[#141413]">
@@ -268,33 +287,34 @@ export default function Home() {
         <div className="relative mx-auto max-w-5xl px-5 text-center sm:px-8">
           <FadeUp>
             <span className="font-mono text-[11px] uppercase tracking-[0.22em] text-[#1B4332]">
-              Ready to modernize operations?
+              {hp.finalCtaBadge || 'Ready to modernize operations?'}
             </span>
             <RevealText>
               <h2 className="mt-4 font-editorial text-3xl sm:text-5xl font-normal leading-tight text-[#141413]">
-                Explore our 64-product ecosystem or schedule a guided software demonstration.
+                {hp.finalCtaTitle ||
+                  'Explore our software solutions or schedule a guided technology consultation.'}
               </h2>
             </RevealText>
             <p className="mx-auto mt-5 max-w-2xl text-sm sm:text-base text-[#57544F]">
-              Speak directly with the LAX360 engineering and product team across Salem, Bangalore,
-              and Mumbai.
+              {hp.finalCtaDescription ||
+                'Speak directly with the LAX360 engineering and IT consulting team across Salem, Bangalore, and Mumbai.'}
             </p>
             <div className="mt-9 flex flex-wrap items-center justify-center gap-4">
               <MagneticWrap>
                 <Link
-                  to="/products"
+                  to={hp.heroPrimaryCtaUrl || '/products'}
                   className="group inline-flex items-center gap-2 rounded-full bg-[#1B4332] px-6 py-3.5 text-sm font-medium text-white transition hover:bg-[#122E22]"
                 >
-                  <span>Browse 64 Products</span>
+                  <span>{hp.heroPrimaryCta || 'Explore Solutions'}</span>
                   <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
                 </Link>
               </MagneticWrap>
               <MagneticWrap strength={0.16}>
                 <Link
-                  to="/request-demo"
+                  to={hp.heroSecondaryCtaUrl || '/request-demo'}
                   className="inline-flex items-center gap-2 rounded-full border border-[#D6D2C9] bg-[#FAF9F6] px-6 py-3.5 text-sm font-medium text-[#141413] transition hover:border-[#141413]"
                 >
-                  <span>Request a Demo</span>
+                  <span>{hp.heroSecondaryCta || 'Request a Demo'}</span>
                 </Link>
               </MagneticWrap>
             </div>

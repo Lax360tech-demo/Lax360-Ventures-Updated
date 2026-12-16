@@ -1,5 +1,5 @@
 /**
- * LAX360 Ventures — 64 Software Products Catalogue
+ * LAX360 Private Limited — Software Solutions Catalogue
  * ---------------------------------------------------------------------------
  * TYPE 2 — Private Software Products (Request Demo Workflow Only)
  * Authentic products sourced from lax360.in are marked `contentStatus: 'authentic'`.
@@ -170,7 +170,7 @@ const CATEGORY_META = {
   'Business Management': {
     codePrefix: 'BIZ',
     tone: '#1B4332',
-    suitableFor: ['Growing SMEs', 'Service Agencies', 'Enterprise Teams'],
+    suitableFor: ['Growing SMEs', 'Service Agencies', 'Corporate Teams'],
     defaultFeatures: [
       'Centralized workspace with role-based permissions',
       'Operational dashboards & exportable reports',
@@ -186,7 +186,7 @@ const CATEGORY_META = {
   'Other Business Solutions': {
     codePrefix: 'SOL',
     tone: '#3D405B',
-    suitableFor: ['Startups', 'Developers', 'Specialized Enterprises'],
+    suitableFor: ['Startups', 'Developers', 'Specialized Businesses'],
     defaultFeatures: [
       'Modular architecture built for custom workflows',
       'Secure authentication & audit logging',
@@ -223,7 +223,7 @@ const AUTHENTIC_PRODUCTS = [
       'Provides clear visibility into monthly revenue pipelines',
       'Connects seamlessly with LAX360 workflow automation',
     ],
-    suitableFor: ['B2B Sales Teams', 'Service Agencies', 'Growing Enterprises'],
+    suitableFor: ['B2B Sales Teams', 'Service Agencies', 'Growing Businesses'],
   },
   {
     id: 'lax360-smart-billing-pos',
@@ -323,7 +323,7 @@ const AUTHENTIC_PRODUCTS = [
       'Speeds up customer response times automatically',
       'Connects legacy tools with modern AI capabilities',
     ],
-    suitableFor: ['Operations Teams', 'Customer Support', 'Digital-First Enterprises'],
+    suitableFor: ['Operations Teams', 'Customer Support', 'Digital-First Businesses'],
   },
   {
     id: 'lax360-learning-platform',
@@ -361,14 +361,14 @@ const AUTHENTIC_PRODUCTS = [
     benefits: [
       'Cuts months of backend boilerplate development',
       'Ensures consistent business logic across platforms',
-      'Designed for startups and enterprise engineering teams',
+      'Designed for startups and software engineering teams',
     ],
     suitableFor: ['SaaS Startups', 'Product Engineering Teams', 'System Integrators'],
   },
 ];
 
 /**
- * Structured catalogue blueprint for remaining slots (Total = 64 products)
+ * Structured catalogue blueprint for remaining industry solutions
  * Ready for final LAX360 product naming & copy entry without code changes.
  */
 const CATALOGUE_SLOTS = [
@@ -445,10 +445,10 @@ const CATALOGUE_SLOTS = [
   ['Business Management', 'Business Suite — Vendor & Procurement Portal'],
 
   // Other Business Solutions (4 more + 1 authentic = 5)
-  ['Other Business Solutions', 'Enterprise Suite — Export Catalogue & B2B Portal'],
-  ['Other Business Solutions', 'Enterprise Suite — Real Estate & Property CRM'],
-  ['Other Business Solutions', 'Enterprise Suite — Logistics & Fleet Dispatch'],
-  ['Other Business Solutions', 'Enterprise Suite — Custom Service Request Portal'],
+  ['Other Business Solutions', 'Business Suite — Export Catalogue & B2B Portal'],
+  ['Other Business Solutions', 'Business Suite — Real Estate & Property CRM'],
+  ['Other Business Solutions', 'Business Suite — Logistics & Fleet Dispatch'],
+  ['Other Business Solutions', 'Business Suite — Custom Service Request Portal'],
 ];
 
 const generatedProducts = CATALOGUE_SLOTS.map(([category, name], idx) => {

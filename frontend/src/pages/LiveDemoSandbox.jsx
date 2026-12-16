@@ -78,7 +78,7 @@ export default function LiveDemoSandbox() {
               to="/products"
               className="text-xs font-medium text-[#57544F] hover:text-[#141413]"
             >
-              Browse 64 Products
+              Browse Software Solutions
             </Link>
             <Link
               to="/request-demo"

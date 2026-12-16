@@ -52,9 +52,9 @@ export default function HeroVisual() {
 
         <div className="mt-4 space-y-3">
           {[
-            { icon: Layers, label: '64 Industry Modules', sub: 'Healthcare · Retail · ERP' },
+            { icon: Layers, label: 'Custom Software Solutions', sub: 'Healthcare · Retail · ERP' },
             { icon: Workflow, label: 'AI & n8n Automation', sub: 'Webhooks · WhatsApp · RAG' },
-            { icon: Cpu, label: 'Headless API Hub', sub: 'Auth · Billing · CRM' },
+            { icon: Cpu, label: 'Cloud & API Hub', sub: 'Auth · Billing · CRM' },
           ].map((row, idx) => {
             const Icon = row.icon;
             return (
@@ -102,7 +102,7 @@ export default function HeroVisual() {
       >
         <ShieldCheck className="h-4 w-4 text-[#6EE7B7]" />
         <span className="font-mono text-[10.5px] uppercase tracking-[0.14em]">
-          Guided Enterprise Demos
+          Guided Software Demos
         </span>
       </motion.div>
     </div>

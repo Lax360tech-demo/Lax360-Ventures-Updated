@@ -12,7 +12,7 @@ import { EASE_LUSION, MagneticWrap } from '../common/MotionPrimitives';
 gsap.registerPlugin(ScrollTrigger);
 ScrollTrigger.config({ ignoreMobileResize: true });
 
-export default function InteractiveServicesSection({ isOverview = false }) {
+export default function InteractiveServicesSection({ isOverview = false, title, description }) {
   const sectionRef = useRef(null);
   const [activeCategory, setActiveCategory] = useState('All Services');
   const [selectedService, setSelectedService] = useState(null);
@@ -106,14 +106,14 @@ export default function InteractiveServicesSection({ isOverview = false }) {
               {isOverview ? '03 · Capabilities' : 'LAX360 Capabilities'}
             </span>
             <h2 className="gs-service-heading mt-3 font-editorial text-3xl sm:text-5xl font-normal leading-tight text-[#141413]">
-              {isOverview
-                ? 'Interactive Services & Capabilities'
-                : 'Engineering, AI & Digital Growth Services'}
+              {title ||
+                (isOverview
+                  ? 'Integrated Technology & Digital Services'
+                  : 'Software Development, AI & IT Solutions')}
             </h2>
             <p className="gs-service-heading mt-4 text-sm sm:text-base leading-relaxed text-[#57544F]">
-              Every service is delivered by LAX360&apos;s integrated teams across Salem, Bangalore,
-              and Mumbai — engineered to complement our 64-product ecosystem or operate as bespoke
-              enterprise engagements.
+              {description ||
+                "Every service is delivered by LAX360's integrated engineering teams across Salem, Bangalore, and Mumbai — spanning custom software development, AI automation, cloud solutions, and IT consulting."}
             </p>
           </div>
 

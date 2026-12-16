@@ -304,15 +304,12 @@ def revoke_session(jti: str) -> None:
 def get_all_cms_state() -> dict[str, Any]:
     """Return all persisted CMS state entries keyed by section name."""
     if USE_SUPABASE:
-        try:
-            rows = _supabase_request(
-                "GET",
-                "cms_state",
-                params={"select": "key,value"},
-            ) or []
-            return {row["key"]: row["value"] for row in rows}
-        except RuntimeError:
-            return {}
+        rows = _supabase_request(
+            "GET",
+            "cms_state",
+            params={"select": "key,value"},
+        ) or []
+        return {row["key"]: row["value"] for row in rows}
 
     with get_sqlite_db() as conn:
         rows = conn.execute("SELECT key, value FROM cms_state").fetchall()

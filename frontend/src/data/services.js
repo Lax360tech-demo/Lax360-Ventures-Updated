@@ -25,10 +25,10 @@ export const SERVICES_DATA = [
     description:
       'Custom software engineering, scalable web applications, ERP & CRM systems, cloud & DevOps infrastructure, and dedicated IT support tailored to how your business operates.',
     features: [
-      'Custom enterprise web applications',
+      'Custom web application development',
       'ERP, CRM & internal operations portals',
-      'Cloud architecture, DevOps & ongoing IT support',
-      'Role-based access & audit-ready workflows',
+      'Cloud & technology solutions, DevOps & IT consulting',
+      'Business process digitization & audit-ready workflows',
     ],
   },
   {

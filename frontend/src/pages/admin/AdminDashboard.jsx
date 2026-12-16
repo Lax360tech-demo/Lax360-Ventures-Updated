@@ -26,8 +26,8 @@ export default function AdminDashboard() {
       <div>
         <h1 className="font-editorial text-3xl text-[#141413]">Admin Dashboard</h1>
         <p className="mt-1 text-xs text-[#57544F]">
-          Manage all Live Web Showcases, 64 Software Products, Categories, Homepage Copy, and Demo
-          Requests. Changes reflect immediately across the website.
+          Manage all Live Web Showcases, Software Solutions, Categories, Homepage Copy, and Demo
+          Requests. Changes persist to the production database and reflect across all devices.
         </p>
       </div>
 
