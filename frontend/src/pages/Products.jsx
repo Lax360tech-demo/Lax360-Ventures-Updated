@@ -159,6 +159,16 @@ export default function Products() {
                     className="flex flex-col justify-between rounded-xl border border-[#E5E2DA] bg-[#FAF9F6] p-4 transition hover:border-[#1B4332]/40 hover:bg-white"
                   >
                     <div>
+                      {demo.imageUrl && (
+                        <div className="mb-3 overflow-hidden rounded-lg border border-[#E5E2DA] bg-white aspect-[16/9]">
+                          <img
+                            src={demo.imageUrl}
+                            alt={demo.name}
+                            loading="lazy"
+                            className="h-full w-full object-cover"
+                          />
+                        </div>
+                      )}
                       <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#1B4332]">
                         {demo.category}
                       </span>
@@ -175,7 +185,7 @@ export default function Products() {
                       className="mt-4 inline-flex w-fit items-center gap-1.5 rounded-full bg-[#1B4332] px-4 py-2 text-xs font-medium text-white transition hover:bg-[#122E22]"
                     >
                       {!isAuthenticated && <Lock className="h-3 w-3 opacity-80" />}
-                      <span>Launch Live Demo</span>
+                      <span>Live Demo</span>
                       <ArrowUpRight className="h-3.5 w-3.5" />
                     </button>
                   </div>
