@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" fill="none">
+  <rect width="640" height="400" rx="16" fill="#F4F2EC"/>
+  <rect x="24" y="22" width="592" height="356" rx="14" fill="#FFFFFF" stroke="#E5E2DA" stroke-width="1.5"/>
+  <!-- Header -->
+  <rect x="24" y="22" width="592" height="42" rx="14" fill="#2B4257"/>
+  <rect x="24" y="50" width="592" height="14" fill="#2B4257"/>
+  <rect x="44" y="36" width="144" height="14" rx="7" fill="#FFFFFF" fill-opacity="0.22"/>
+  <rect x="492" y="34" width="104" height="18" rx="9" fill="#1B4332"/>
+
+  <!-- Course Modules -->
+  <rect x="40" y="80" width="350" height="170" rx="10" fill="#FAF9F6" stroke="#E5E2DA"/>
+  <rect x="56" y="96" width="132" height="10" rx="5" fill="#141413"/>
+  <rect x="56" y="122" width="150" height="110" rx="8" fill="#FFFFFF" stroke="#E5E2DA"/>
+  <rect x="70" y="136" width="40" height="16" rx="8" fill="#EAF1ED"/>
+  <rect x="70" y="164" width="112" height="8" rx="4" fill="#141413"/>
+  <rect x="70" y="180" width="84" height="6" rx="3" fill="#8A867E"/>
+  <rect x="70" y="204" width="122" height="8" rx="4" fill="#F2F0EA"/>
+  <rect x="70" y="204" width="96" height="8" rx="4" fill="#1B4332"/>
+
+  <rect x="222" y="122" width="150" height="110" rx="8" fill="#FFFFFF" stroke="#E5E2DA"/>
+  <rect x="236" y="136" width="40" height="16" rx="8" fill="#FEF3C7"/>
+  <rect x="236" y="164" width="104" height="8" rx="4" fill="#141413"/>
+  <rect x="236" y="180" width="90" height="6" rx="3" fill="#8A867E"/>
+  <rect x="236" y="204" width="122" height="8" rx="4" fill="#F2F0EA"/>
+  <rect x="236" y="204" width="72" height="8" rx="4" fill="#2B4257"/>
+
+  <!-- Student Progress Ring -->
+  <rect x="406" y="80" width="194" height="170" rx="10" fill="#FFFFFF" stroke="#E5E2DA"/>
+  <rect x="422" y="96" width="104" height="10" rx="5" fill="#141413"/>
+  <circle cx="503" cy="176" r="44" stroke="#F2F0EA" stroke-width="10"/>
+  <path d="M503 132 A44 44 0 1 1 464 196" stroke="#1B4332" stroke-width="10" stroke-linecap="round"/>
+  <rect x="484" y="170" width="38" height="12" rx="4" fill="#141413"/>
+
+  <!-- Bottom Attendance & Exam Schedule -->
+  <rect x="40" y="264" width="560" height="98" rx="10" fill="#FAF9F6" stroke="#E5E2DA"/>
+  <rect x="56" y="280" width="120" height="9" rx="4.5" fill="#141413"/>
+  <rect x="56" y="302" width="164" height="44" rx="8" fill="#FFFFFF" stroke="#E5E2DA"/>
+  <rect x="238" y="302" width="164" height="44" rx="8" fill="#FFFFFF" stroke="#E5E2DA"/>
+  <rect x="420" y="302" width="164" height="44" rx="8" fill="#1B4332"/>
+</svg>

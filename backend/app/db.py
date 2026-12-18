@@ -405,3 +405,6 @@ def init_db() -> None:
             )
     except Exception as exc:
         print(f"[WARN] Database startup seed skipped: {exc}")
+
+    from .privacy_db import init_privacy_tables
+    init_privacy_tables()

@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { useSearchParams } from 'react-router-dom';
+import { useSearchParams, Link } from 'react-router-dom';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
@@ -7,6 +7,7 @@ import { CheckCircle2, Mail, MapPin, Phone, Send, Loader2 } from 'lucide-react';
 import { PageShell, RevealText, FadeUp } from '../components/common/MotionPrimitives';
 import { COMPANY_INFO } from '../data/company';
 import { mockDemoRequest } from '../services/mockDemoRequest';
+import { POLICY_VERSION } from '../services/cookieConsentService';
 
 const contactSchema = z.object({
   fullName: z.string().trim().min(2, 'Please enter your full name'),
@@ -18,6 +19,11 @@ const contactSchema = z.object({
   companyName: z.string().trim().min(2, 'Please enter your company or organization name'),
   subject: z.string().trim().min(3, 'Please enter a subject'),
   message: z.string().trim().min(10, 'Please share at least 10 characters about your enquiry'),
+  acceptPrivacyPolicy: z.literal(true, {
+    errorMap: () => ({
+      message: 'Please tick the box to consent to processing your enquiry under our Privacy Policy',
+    }),
+  }),
 });
 
 export default function Contact() {
@@ -39,6 +45,7 @@ export default function Contact() {
       companyName: '',
       subject: searchParams.get('subject') || '',
       message: '',
+      acceptPrivacyPolicy: false,
     },
   });
 
@@ -48,7 +55,11 @@ export default function Contact() {
   }, [searchParams, setValue]);
 
   const onSubmit = async (data) => {
-    const res = await mockDemoRequest.submitContactEnquiry(data);
+    const res = await mockDemoRequest.submitContactEnquiry({
+      ...data,
+      consentAccepted: true,
+      policyVersion: POLICY_VERSION,
+    });
     setSubmittedResult(res);
     reset();
   };
@@ -75,7 +86,7 @@ export default function Contact() {
 
             <div className="shrink-0 rounded-xl border border-[#E5E2DA] bg-white px-5 py-3 shadow-[0_1px_4px_rgba(20,20,19,0.03)]">
               <div className="font-mono text-[10px] uppercase tracking-[0.16em] text-[#1B4332]">
-                Regional Hubs
+                Branches
               </div>
               <div className="mt-1 text-sm font-medium text-[#141413]">
                 Salem · Bangalore · Mumbai
@@ -140,8 +151,13 @@ export default function Contact() {
                     <div className="flex items-center gap-2 font-medium text-sm text-[#141413]">
                       <MapPin className="h-4 w-4 text-[#1B4332]" />
                       <span>
-                        {office.city} —{' '}
-                        <span className="font-normal text-[#57544F]">{office.label}</span>
+                        {office.city}
+                        {office.label && (
+                          <>
+                            {' — '}
+                            <span className="font-normal text-[#57544F]">{office.label}</span>
+                          </>
+                        )}
                       </span>
                     </div>
                     <p className="mt-2 pl-6 text-xs leading-relaxed text-[#57544F]">
@@ -275,6 +291,32 @@ export default function Contact() {
                       />
                       {errors.message && (
                         <p className="mt-1 text-xs text-red-700">{errors.message.message}</p>
+                      )}
+                    </div>
+
+                    <div>
+                      <label className="flex items-start gap-2.5 cursor-pointer select-none rounded-xl border border-[#E5E2DA] bg-[#FAF9F6] px-4 py-3">
+                        <input
+                          type="checkbox"
+                          {...register('acceptPrivacyPolicy')}
+                          className="mt-0.5 h-4 w-4 shrink-0 rounded border-[#C5C0B6] accent-[#1B4332] cursor-pointer"
+                        />
+                        <span className="text-xs leading-relaxed text-[#57544F]">
+                          I consent to LAX360 Ventures processing my contact details to respond to
+                          this enquiry in accordance with the{' '}
+                          <Link
+                            to="/privacy-policy"
+                            className="font-medium text-[#1B4332] underline underline-offset-2 hover:text-[#122E22]"
+                          >
+                            Privacy Policy
+                          </Link>{' '}
+                          (v{POLICY_VERSION}). <span className="text-red-700">*</span>
+                        </span>
+                      </label>
+                      {errors.acceptPrivacyPolicy && (
+                        <p className="mt-1 text-xs text-red-700">
+                          {errors.acceptPrivacyPolicy.message}
+                        </p>
                       )}
                     </div>
 

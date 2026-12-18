@@ -10,9 +10,6 @@
 export const PRODUCT_CATEGORIES = [
   'All Categories',
   'Healthcare Management',
-  'Clinic Management',
-  'Hospital Management',
-  'Pharmacy Management',
   'Retail Management',
   'Billing & POS',
   'Inventory Management',
@@ -26,65 +23,22 @@ const CATEGORY_META = {
   'Healthcare Management': {
     codePrefix: 'HLT',
     tone: '#1B4332',
-    suitableFor: ['Diagnostic Centers', 'Multi-Specialty Practices', 'Health Networks'],
+    suitableFor: [
+      'Hospitals & Clinics',
+      'Pharmacies & Dispensaries',
+      'Diagnostic Centers',
+      'Multi-Specialty Practices',
+    ],
     defaultFeatures: [
-      'Centralized patient health records & visit history',
-      'Appointment scheduling & automated reminders',
-      'Role-based clinical & administrative access',
-      'Structured billing & compliance reporting',
+      'Centralized patient health records, OPD/IPD & visit history',
+      'Doctor scheduling, appointments & pharmacy billing',
+      'Batch, expiry tracking & lab/radiology order routing',
+      'Role-based clinical access & compliance reporting',
     ],
     defaultBenefits: [
-      'Reduces administrative intake time across care teams',
-      'Improves patient record accuracy and continuity',
-      'Ready for custom integration with lab and billing systems',
-    ],
-  },
-  'Clinic Management': {
-    codePrefix: 'CLN',
-    tone: '#214E3A',
-    suitableFor: ['Outpatient Clinics', 'Dental & Eye Clinics', 'Specialty Practices'],
-    defaultFeatures: [
-      'Doctor roster, slot scheduling & queue management',
-      'Digital prescriptions & consultation notes',
-      'Patient registration & visit billing',
-      'SMS/WhatsApp appointment confirmations',
-    ],
-    defaultBenefits: [
-      'Shortens waiting room bottlenecks',
-      'Keeps doctor schedules and patient follow-ups organized',
-      'Streamlines front-desk billing and daily reconciliations',
-    ],
-  },
-  'Hospital Management': {
-    codePrefix: 'HSP',
-    tone: '#1E3A4C',
-    suitableFor: ['General Hospitals', 'Nursing Homes', 'Specialty Care Centers'],
-    defaultFeatures: [
-      'OPD & IPD admission, bed & ward allocation',
-      'Doctor rounds, nursing notes & discharge summaries',
-      'Departmental billing & insurance desk coordination',
-      'Lab, radiology & pharmacy order routing',
-    ],
-    defaultBenefits: [
-      'Unifies clinical and administrative departments in one system',
-      'Improves bed turnover visibility and discharge speed',
-      'Maintains auditable hospital-wide operational logs',
-    ],
-  },
-  'Pharmacy Management': {
-    codePrefix: 'PHM',
-    tone: '#2C4A3E',
-    suitableFor: ['Retail Pharmacies', 'Hospital Dispensaries', 'Medical Distributors'],
-    defaultFeatures: [
-      'Batch, expiry date & rack-level stock tracking',
-      'Fast barcode & prescription-linked billing',
-      'Low-stock & near-expiry automated alerts',
-      'Supplier purchase orders & GST return summaries',
-    ],
-    defaultBenefits: [
-      'Prevents dead stock and expired inventory losses',
-      'Accelerates counter checkout accuracy',
-      'Simplifies GST & regulatory stock reporting',
+      'Unifies clinic, hospital, and pharmacy workflows in one sector',
+      'Improves patient record accuracy and care continuity',
+      'Ready for custom integration with lab, TPA, and billing systems',
     ],
   },
   'Retail Management': {
@@ -248,7 +202,7 @@ const AUTHENTIC_PRODUCTS = [
   {
     id: 'lax360-clinic-management',
     name: 'LAX360 Clinic Management',
-    category: 'Clinic Management',
+    category: 'Healthcare Management',
     shortDescription:
       'Integrated clinic operations platform covering patient records, doctor management, appointments, and consultation billing.',
     contentStatus: 'authentic',
@@ -379,27 +333,27 @@ const CATALOGUE_SLOTS = [
   ['Healthcare Management', 'Healthcare Suite — Radiology & Imaging Workflow'],
   ['Healthcare Management', 'Healthcare Suite — Health Camp & Screening'],
 
-  // Clinic Management (5 more + 1 authentic = 6)
-  ['Clinic Management', 'Clinic Suite — Dental Practice Management'],
-  ['Clinic Management', 'Clinic Suite — Ophthalmology & Optical Clinic'],
-  ['Clinic Management', 'Clinic Suite — Physiotherapy & Rehab Tracker'],
-  ['Clinic Management', 'Clinic Suite — Dermatology & Aesthetics Clinic'],
-  ['Clinic Management', 'Clinic Suite — Multi-Branch Polyclinic Desk'],
+  // Clinic Solutions (under Healthcare Management)
+  ['Healthcare Management', 'Clinic Suite — Dental Practice Management'],
+  ['Healthcare Management', 'Clinic Suite — Ophthalmology & Optical Clinic'],
+  ['Healthcare Management', 'Clinic Suite — Physiotherapy & Rehab Tracker'],
+  ['Healthcare Management', 'Clinic Suite — Dermatology & Aesthetics Clinic'],
+  ['Healthcare Management', 'Clinic Suite — Multi-Branch Polyclinic Desk'],
 
-  // Hospital Management (6)
-  ['Hospital Management', 'Hospital Suite — OPD & Token Queue System'],
-  ['Hospital Management', 'Hospital Suite — IPD Ward & Bed Management'],
-  ['Hospital Management', 'Hospital Suite — Operation Theatre Scheduling'],
-  ['Hospital Management', 'Hospital Suite — Insurance & TPA Billing Desk'],
-  ['Hospital Management', 'Hospital Suite — Blood Bank & Emergency Desk'],
-  ['Hospital Management', 'Hospital Suite — Hospital Asset & Maintenance'],
+  // Hospital Solutions (under Healthcare Management)
+  ['Healthcare Management', 'Hospital Suite — OPD & Token Queue System'],
+  ['Healthcare Management', 'Hospital Suite — IPD Ward & Bed Management'],
+  ['Healthcare Management', 'Hospital Suite — Operation Theatre Scheduling'],
+  ['Healthcare Management', 'Hospital Suite — Insurance & TPA Billing Desk'],
+  ['Healthcare Management', 'Hospital Suite — Blood Bank & Emergency Desk'],
+  ['Healthcare Management', 'Hospital Suite — Hospital Asset & Maintenance'],
 
-  // Pharmacy Management (5)
-  ['Pharmacy Management', 'Pharmacy Suite — Retail Dispensary & Billing'],
-  ['Pharmacy Management', 'Pharmacy Suite — Wholesale Pharma Distribution'],
-  ['Pharmacy Management', 'Pharmacy Suite — Batch, Expiry & Recall Tracker'],
-  ['Pharmacy Management', 'Pharmacy Suite — Hospital In-House Pharmacy'],
-  ['Pharmacy Management', 'Pharmacy Suite — Multi-Store Pharmacy Chain'],
+  // Pharmacy Solutions (under Healthcare Management)
+  ['Healthcare Management', 'Pharmacy Suite — Retail Dispensary & Billing'],
+  ['Healthcare Management', 'Pharmacy Suite — Wholesale Pharma Distribution'],
+  ['Healthcare Management', 'Pharmacy Suite — Batch, Expiry & Recall Tracker'],
+  ['Healthcare Management', 'Pharmacy Suite — Hospital In-House Pharmacy'],
+  ['Healthcare Management', 'Pharmacy Suite — Multi-Store Pharmacy Chain'],
 
   // Retail Management (6)
   ['Retail Management', 'Retail Suite — Multi-Outlet Store Operations'],
@@ -451,6 +405,36 @@ const CATALOGUE_SLOTS = [
   ['Other Business Solutions', 'Business Suite — Custom Service Request Portal'],
 ];
 
+function resolveProductImage(id = '', name = '', category = '') {
+  const key = `${id} ${name}`.toLowerCase();
+  if (/(pharmacy|dispensary|pharma)/.test(key)) {
+    return '/images/software/pharmacy-medical.svg';
+  }
+  if (/(workflow-automation|api-hub|automation|api)/.test(key)) {
+    return '/images/software/automation-api.svg';
+  }
+  if (/(logistics|fleet|warehouse)/.test(key)) {
+    return '/images/software/inventory-warehouse.svg';
+  }
+
+  switch (category) {
+    case 'Healthcare Management':
+      return '/images/software/healthcare-clinical.svg';
+    case 'Retail Management':
+      return '/images/software/retail-store.svg';
+    case 'Billing & POS':
+      return '/images/software/billing-pos.svg';
+    case 'Inventory Management':
+      return '/images/software/inventory-warehouse.svg';
+    case 'Restaurant & Hotel Management':
+      return '/images/software/hospitality-hotel.svg';
+    case 'Education Management':
+      return '/images/software/education-lms.svg';
+    default:
+      return '/images/software/business-crm-erp.svg';
+  }
+}
+
 const generatedProducts = CATALOGUE_SLOTS.map(([category, name], idx) => {
   const meta = CATEGORY_META[category];
   const slug = name
@@ -463,6 +447,7 @@ const generatedProducts = CATALOGUE_SLOTS.map(([category, name], idx) => {
     name,
     category,
     tone: meta.tone,
+    image: resolveProductImage(slug, name, category),
     shortDescription: `Structured ${category.toLowerCase()} software module designed for streamlined operations, reporting, and role-based team workflows. Ready for final LAX360 product specification.`,
     contentStatus: 'ready-for-entry',
     features: meta.defaultFeatures,
@@ -477,6 +462,7 @@ const authenticWithCodes = AUTHENTIC_PRODUCTS.map((item, idx) => {
     ...item,
     code: `${meta.codePrefix}-${String(idx + 1).padStart(2, '0')}`,
     tone: meta.tone,
+    image: item.image || resolveProductImage(item.id, item.name, item.category),
   };
 });
 

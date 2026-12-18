@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" fill="none">
+  <rect width="640" height="400" rx="16" fill="#F4F2EC"/>
+  <rect x="24" y="22" width="592" height="356" rx="14" fill="#FFFFFF" stroke="#E5E2DA" stroke-width="1.5"/>
+  <!-- Header -->
+  <rect x="24" y="22" width="592" height="42" rx="14" fill="#4A443B"/>
+  <rect x="24" y="50" width="592" height="14" fill="#4A443B"/>
+  <rect x="44" y="36" width="140" height="14" rx="7" fill="#FFFFFF" fill-opacity="0.22"/>
+  <rect x="492" y="34" width="104" height="18" rx="9" fill="#A6864E"/>
+
+  <!-- Warehouse Bins Grid -->
+  <rect x="40" y="80" width="270" height="164" rx="10" fill="#FAF9F6" stroke="#E5E2DA"/>
+  <rect x="56" y="96" width="118" height="10" rx="5" fill="#141413"/>
+  <rect x="56" y="120" width="52" height="48" rx="8" fill="#1B4332"/>
+  <rect x="118" y="120" width="52" height="48" rx="8" fill="#1B4332" fill-opacity="0.75"/>
+  <rect x="180" y="120" width="52" height="48" rx="8" fill="#A6864E"/>
+  <rect x="242" y="120" width="52" height="48" rx="8" fill="#EAF1ED" stroke="#1B4332" stroke-opacity="0.3"/>
+
+  <rect x="56" y="180" width="52" height="48" rx="8" fill="#EAF1ED"/>
+  <rect x="118" y="180" width="52" height="48" rx="8" fill="#1B4332"/>
+  <rect x="180" y="180" width="52" height="48" rx="8" fill="#FEF3C7"/>
+  <rect x="242" y="180" width="52" height="48" rx="8" fill="#1B4332" fill-opacity="0.85"/>
+
+  <!-- Stock Movement & Reorder -->
+  <rect x="326" y="80" width="274" height="164" rx="10" fill="#FFFFFF" stroke="#E5E2DA"/>
+  <rect x="342" y="96" width="124" height="10" rx="5" fill="#141413"/>
+  <rect x="342" y="122" width="242" height="10" rx="5" fill="#F2F0EA"/>
+  <rect x="342" y="122" width="196" height="10" rx="5" fill="#1B4332"/>
+  <rect x="342" y="148" width="242" height="10" rx="5" fill="#F2F0EA"/>
+  <rect x="342" y="148" width="142" height="10" rx="5" fill="#A6864E"/>
+  <rect x="342" y="174" width="242" height="10" rx="5" fill="#F2F0EA"/>
+  <rect x="342" y="174" width="214" height="10" rx="5" fill="#1B4332"/>
+  <rect x="342" y="204" width="108" height="22" rx="11" fill="#EAF1ED"/>
+  <rect x="462" y="204" width="122" height="22" rx="11" fill="#FEF3C7"/>
+
+  <!-- Bottom SKU Audit Table -->
+  <rect x="40" y="258" width="560" height="104" rx="10" fill="#FAF9F6" stroke="#E5E2DA"/>
+  <rect x="56" y="274" width="96" height="8" rx="4" fill="#8A867E"/>
+  <rect x="210" y="274" width="84" height="8" rx="4" fill="#8A867E"/>
+  <rect x="360" y="274" width="76" height="8" rx="4" fill="#8A867E"/>
+  <rect x="500" y="274" width="64" height="8" rx="4" fill="#8A867E"/>
+  <rect x="56" y="296" width="528" height="22" rx="6" fill="#FFFFFF" stroke="#E5E2DA"/>
+  <rect x="56" y="326" width="528" height="22" rx="6" fill="#FFFFFF" stroke="#E5E2DA"/>
+</svg>

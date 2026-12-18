@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" fill="none">
+  <rect width="640" height="400" rx="16" fill="#F4F2EC"/>
+  <!-- App Window -->
+  <rect x="24" y="22" width="592" height="356" rx="14" fill="#FFFFFF" stroke="#E5E2DA" stroke-width="1.5"/>
+  <!-- Top Bar -->
+  <rect x="24" y="22" width="592" height="42" rx="14" fill="#1B4332"/>
+  <rect x="24" y="50" width="592" height="14" fill="#1B4332"/>
+  <circle cx="46" cy="43" r="4.5" fill="#FAF9F6" fill-opacity="0.35"/>
+  <circle cx="61" cy="43" r="4.5" fill="#FAF9F6" fill-opacity="0.35"/>
+  <circle cx="76" cy="43" r="4.5" fill="#FAF9F6" fill-opacity="0.35"/>
+  <rect x="98" y="37" width="150" height="12" rx="6" fill="#FFFFFF" fill-opacity="0.2"/>
+  <rect x="506" y="34" width="90" height="18" rx="9" fill="#34D399" fill-opacity="0.22"/>
+  <circle cx="518" cy="43" r="3.5" fill="#6EE7B7"/>
+  <rect x="527" y="39" width="56" height="8" rx="4" fill="#ECFDF5" fill-opacity="0.9"/>
+
+  <!-- Left Sidebar -->
+  <rect x="36" y="76" width="128" height="288" rx="10" fill="#FAF9F6" stroke="#ECEAE2"/>
+  <rect x="48" y="92" width="104" height="26" rx="7" fill="#1B4332"/>
+  <circle cx="62" cy="105" r="4.5" fill="#6EE7B7"/>
+  <rect x="74" y="101" width="62" height="8" rx="4" fill="#FFFFFF" fill-opacity="0.9"/>
+  <rect x="48" y="130" width="104" height="22" rx="6" fill="#EFECE4"/>
+  <rect x="48" y="160" width="88" height="10" rx="5" fill="#D6D2C9"/>
+  <rect x="48" y="182" width="96" height="10" rx="5" fill="#D6D2C9"/>
+  <rect x="48" y="204" width="76" height="10" rx="5" fill="#D6D2C9"/>
+  <!-- Medical Cross Badge -->
+  <rect x="48" y="294" width="104" height="56" rx="8" fill="#EAF1ED"/>
+  <rect x="64" y="311" width="14" height="4" rx="2" fill="#1B4332"/>
+  <rect x="69" y="306" width="4" height="14" rx="2" fill="#1B4332"/>
+  <rect x="88" y="308" width="50" height="8" rx="4" fill="#1B4332" fill-opacity="0.7"/>
+  <rect x="88" y="322" width="38" height="6" rx="3" fill="#1B4332" fill-opacity="0.4"/>
+
+  <!-- KPI Row -->
+  <rect x="178" y="76" width="136" height="72" rx="10" fill="#FAF9F6" stroke="#E5E2DA"/>
+  <rect x="192" y="90" width="64" height="8" rx="4" fill="#8A867E"/>
+  <rect x="192" y="108" width="52" height="18" rx="4" fill="#141413"/>
+  <rect x="258" y="110" width="42" height="14" rx="7" fill="#EAF1ED"/>
+
+  <rect x="326" y="76" width="136" height="72" rx="10" fill="#FAF9F6" stroke="#E5E2DA"/>
+  <rect x="340" y="90" width="72" height="8" rx="4" fill="#8A867E"/>
+  <rect x="340" y="108" width="44" height="18" rx="4" fill="#1B4332"/>
+  <rect x="406" y="110" width="42" height="14" rx="7" fill="#FEF3C7"/>
+
+  <rect x="474" y="76" width="128" height="72" rx="10" fill="#FAF9F6" stroke="#E5E2DA"/>
+  <rect x="488" y="90" width="64" height="8" rx="4" fill="#8A867E"/>
+  <rect x="488" y="108" width="56" height="18" rx="4" fill="#141413"/>
+
+  <!-- Patient Vitals / ECG Chart Card -->
+  <rect x="178" y="160" width="256" height="204" rx="10" fill="#FFFFFF" stroke="#E5E2DA"/>
+  <rect x="194" y="176" width="110" height="10" rx="5" fill="#141413"/>
+  <rect x="364" y="174" width="54" height="14" rx="7" fill="#EAF1ED"/>
+  <path d="M194 252 H234 L248 220 L262 276 L276 232 L290 256 L304 244 H352 L366 214 L380 270 L394 244 H418" stroke="#1B4332" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M194 252 H234 L248 220 L262 276 L276 232 L290 256 L304 244 H352 L366 214 L380 270 L394 244 H418 V292 H194 Z" fill="#1B4332" fill-opacity="0.08"/>
+  <rect x="194" y="310" width="96" height="10" rx="5" fill="#D6D2C9"/>
+  <rect x="194" y="328" width="150" height="8" rx="4" fill="#ECEAE2"/>
+  <rect x="360" y="314" width="58" height="20" rx="10" fill="#1B4332"/>
+
+  <!-- OPD Queue Card -->
+  <rect x="446" y="160" width="156" height="204" rx="10" fill="#FAF9F6" stroke="#E5E2DA"/>
+  <rect x="460" y="176" width="84" height="10" rx="5" fill="#141413"/>
+  <rect x="460" y="200" width="128" height="36" rx="8" fill="#FFFFFF" stroke="#E5E2DA"/>
+  <circle cx="478" cy="218" r="9" fill="#EAF1ED"/>
+  <rect x="494" y="211" width="58" height="7" rx="3.5" fill="#141413"/>
+  <rect x="494" y="222" width="40" height="5" rx="2.5" fill="#8A867E"/>
+
+  <rect x="460" y="246" width="128" height="36" rx="8" fill="#FFFFFF" stroke="#E5E2DA"/>
+  <circle cx="478" cy="264" r="9" fill="#FEF3C7"/>
+  <rect x="494" y="257" width="64" height="7" rx="3.5" fill="#141413"/>
+  <rect x="494" y="268" width="46" height="5" rx="2.5" fill="#8A867E"/>
+
+  <rect x="460" y="292" width="128" height="36" rx="8" fill="#FFFFFF" stroke="#E5E2DA"/>
+  <circle cx="478" cy="310" r="9" fill="#EAF1ED"/>
+  <rect x="494" y="303" width="52" height="7" rx="3.5" fill="#141413"/>
+  <rect x="494" y="314" width="38" height="5" rx="2.5" fill="#8A867E"/>
+</svg>

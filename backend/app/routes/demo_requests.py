@@ -4,9 +4,10 @@ import json
 import random
 from typing import Optional
 
-from fastapi import APIRouter, Depends, HTTPException
+from fastapi import APIRouter, Depends, HTTPException, Request
 from pydantic import BaseModel
 
+from ..core.rate_limit import enforce_rate_limit
 from .auth import get_current_user, require_admin
 
 router = APIRouter(prefix="/api", tags=["Requests"])
@@ -41,6 +42,8 @@ class DemoRequestIn(BaseModel):
     preferredContactMethod: str
     message: str
     authenticatedUserId: Optional[str] = None
+    consentAccepted: bool = True
+    policyVersion: str = "2026-12-18"
 
 
 class StatusUpdateIn(BaseModel):
@@ -54,6 +57,8 @@ class ContactEnquiryIn(BaseModel):
     company: Optional[str] = ""
     subject: str
     message: str
+    consentAccepted: bool = True
+    policyVersion: str = "2026-12-18"
 
 
 @router.get("/demo-requests")
@@ -108,7 +113,8 @@ def list_contact_enquiries(_admin: dict = Depends(require_admin)):
 
 
 @router.post("/contact", status_code=201)
-def create_contact_enquiry(payload: ContactEnquiryIn):
+def create_contact_enquiry(payload: ContactEnquiryIn, request: Request):
+    enforce_rate_limit(request, bucket_name="contact_enquiry", max_requests=15, window_seconds=300)
     items = _read_json(CONTACT_ENQUIRIES_FILE)
     record = {
         "referenceId": f"LX-ENQ-{random.randint(100000, 999999)}",

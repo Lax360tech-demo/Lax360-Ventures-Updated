@@ -6,6 +6,7 @@ import { z } from 'zod';
 import { Check, Eye, EyeOff, Loader2, UserPlus } from 'lucide-react';
 import { PageShell } from '../components/common/MotionPrimitives';
 import { useAuth } from '../context/AuthContext';
+import { POLICY_VERSION, TERMS_VERSION } from '../services/cookieConsentService';
 
 const ABOUT_OPTIONS = [
   {
@@ -90,12 +91,28 @@ const registerSchema = z
     // Purpose fields
     purposes: z.array(z.string()).optional(),
     purposeNote: z.string().max(500, 'Please keep this under 500 characters').optional(),
+    isUnder18: z.boolean().optional(),
+    parentalConsentConfirmed: z.boolean().optional(),
+    acceptPrivacyPolicy: z.literal(true, {
+      errorMap: () => ({ message: 'You must read and agree to the Privacy Policy to register' }),
+    }),
+    acceptTerms: z.literal(true, {
+      errorMap: () => ({ message: 'You must agree to the Terms & Conditions to register' }),
+    }),
+    marketingOptIn: z.boolean().optional(),
   })
   .refine((data) => data.password === data.confirmPassword, {
     message: 'Passwords do not match',
     path: ['confirmPassword'],
   })
   .superRefine((data, ctx) => {
+    if (data.isUnder18 && !data.parentalConsentConfirmed) {
+      ctx.addIssue({
+        code: z.ZodIssueCode.custom,
+        message: 'Verifiable parental or lawful guardian consent is required for users under 18',
+        path: ['parentalConsentConfirmed'],
+      });
+    }
     if (data.category === 'student') {
       if (!data.institution?.trim()) {
         ctx.addIssue({
@@ -200,11 +217,17 @@ export default function Register() {
       otherDetails: '',
       purposes: [],
       purposeNote: '',
+      isUnder18: false,
+      parentalConsentConfirmed: false,
+      acceptPrivacyPolicy: false,
+      acceptTerms: false,
+      marketingOptIn: false,
     },
   });
 
   const selectedCategory = watch('category');
   const selectedPurposes = watch('purposes') || [];
+  const isUnder18 = watch('isUnder18');
 
   const togglePurpose = (purpose) => {
     const exists = selectedPurposes.includes(purpose);
@@ -245,6 +268,13 @@ export default function Register() {
         email: data.email,
         mobile: data.mobile,
         password: data.password,
+        acceptPrivacyPolicy: data.acceptPrivacyPolicy,
+        acceptTerms: data.acceptTerms,
+        marketingOptIn: Boolean(data.marketingOptIn),
+        isUnder18: Boolean(data.isUnder18),
+        parentalConsentConfirmed: Boolean(data.parentalConsentConfirmed),
+        policyVersion: POLICY_VERSION,
+        termsVersion: TERMS_VERSION,
         profileData: {
           category: data.category,
           aboutDetails,
@@ -675,6 +705,112 @@ export default function Register() {
               )}
             </div>
           </fieldset>
+
+          {/* Children's Data Protection & DPDP Consent Checkboxes */}
+          <div className="space-y-3 rounded-xl border border-[#E5E2DA] bg-[#FAF9F6] p-4">
+            {selectedCategory === 'student' && (
+              <div className="space-y-2 border-b border-[#E5E2DA] pb-3">
+                <label className="flex items-start gap-2.5 cursor-pointer select-none">
+                  <input
+                    type="checkbox"
+                    {...register('isUnder18')}
+                    className="mt-0.5 h-4 w-4 shrink-0 rounded border-[#C5C0B6] accent-[#1B4332] cursor-pointer"
+                  />
+                  <span className="text-xs leading-relaxed text-[#141413]">
+                    I am under 18 years of age (requires parental / lawful guardian consent under
+                    Section 9 of the DPDP Act, 2023).
+                  </span>
+                </label>
+
+                {isUnder18 && (
+                  <div className="pl-6">
+                    <label className="flex items-start gap-2.5 cursor-pointer select-none rounded-lg border border-[#1B4332]/25 bg-white p-2.5">
+                      <input
+                        type="checkbox"
+                        {...register('parentalConsentConfirmed')}
+                        className="mt-0.5 h-4 w-4 shrink-0 rounded border-[#C5C0B6] accent-[#1B4332] cursor-pointer"
+                      />
+                      <span className="text-xs leading-relaxed text-[#141413]">
+                        I confirm that my parent or lawful guardian has reviewed the{' '}
+                        <Link to="/privacy-policy" className="font-medium text-[#1B4332] underline">
+                          Privacy Policy
+                        </Link>{' '}
+                        and consents to this registration. No behavioural tracking or targeted
+                        advertising will be applied. <span className="text-red-700">*</span>
+                      </span>
+                    </label>
+                    {errors.parentalConsentConfirmed && (
+                      <p className="mt-1 text-xs text-red-700">
+                        {errors.parentalConsentConfirmed.message}
+                      </p>
+                    )}
+                  </div>
+                )}
+              </div>
+            )}
+
+            <div>
+              <label className="flex items-start gap-2.5 cursor-pointer select-none">
+                <input
+                  type="checkbox"
+                  {...register('acceptPrivacyPolicy')}
+                  className="mt-0.5 h-4 w-4 shrink-0 rounded border-[#C5C0B6] accent-[#1B4332] cursor-pointer"
+                />
+                <span className="text-xs leading-relaxed text-[#141413]">
+                  I have read and agree to the{' '}
+                  <Link
+                    to="/privacy-policy"
+                    className="font-medium text-[#1B4332] underline underline-offset-2 hover:text-[#122E22]"
+                  >
+                    Privacy Policy
+                  </Link>{' '}
+                  (v{POLICY_VERSION}). <span className="text-red-700">*</span>
+                </span>
+              </label>
+              {errors.acceptPrivacyPolicy && (
+                <p className="mt-1 pl-6 text-xs text-red-700">
+                  {errors.acceptPrivacyPolicy.message}
+                </p>
+              )}
+            </div>
+
+            <div>
+              <label className="flex items-start gap-2.5 cursor-pointer select-none">
+                <input
+                  type="checkbox"
+                  {...register('acceptTerms')}
+                  className="mt-0.5 h-4 w-4 shrink-0 rounded border-[#C5C0B6] accent-[#1B4332] cursor-pointer"
+                />
+                <span className="text-xs leading-relaxed text-[#141413]">
+                  I agree to the{' '}
+                  <Link
+                    to="/terms"
+                    className="font-medium text-[#1B4332] underline underline-offset-2 hover:text-[#122E22]"
+                  >
+                    Terms &amp; Conditions
+                  </Link>
+                  . <span className="text-red-700">*</span>
+                </span>
+              </label>
+              {errors.acceptTerms && (
+                <p className="mt-1 pl-6 text-xs text-red-700">{errors.acceptTerms.message}</p>
+              )}
+            </div>
+
+            <div className="border-t border-[#E5E2DA] pt-2.5">
+              <label className="flex items-start gap-2.5 cursor-pointer select-none">
+                <input
+                  type="checkbox"
+                  {...register('marketingOptIn')}
+                  className="mt-0.5 h-4 w-4 shrink-0 rounded border-[#C5C0B6] accent-[#1B4332] cursor-pointer"
+                />
+                <span className="text-xs leading-relaxed text-[#57544F]">
+                  I would like to receive occasional product updates and service communications from
+                  LAX360 Ventures (optional).
+                </span>
+              </label>
+            </div>
+          </div>
 
           <button
             type="submit"

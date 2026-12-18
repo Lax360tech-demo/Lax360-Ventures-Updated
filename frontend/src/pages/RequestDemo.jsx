@@ -9,6 +9,7 @@ import { useAuth } from '../context/AuthContext';
 import { PRODUCTS } from '../data/products';
 import { SERVICES_DATA } from '../data/services';
 import { mockDemoRequest } from '../services/mockDemoRequest';
+import { POLICY_VERSION } from '../services/cookieConsentService';
 
 const demoSchema = z.object({
   fullName: z.string().trim().min(2, 'Full name is required'),
@@ -23,11 +24,15 @@ const demoSchema = z.object({
   preferredDate: z.string().min(1, 'Please select a preferred demo date'),
   preferredContactMethod: z.string().min(1, 'Please select a contact method'),
   message: z.string().trim().min(5, 'Please share brief requirements or questions'),
+  acceptPrivacyPolicy: z.literal(true, {
+    errorMap: () => ({
+      message: 'Please tick the box to consent to processing your demo request under our Privacy Policy',
+    }),
+  }),
 });
 
 const BUSINESS_TYPES = [
-  'Healthcare / Clinic / Hospital',
-  'Pharmacy & Medical Distribution',
+  'Healthcare (Clinic / Hospital / Pharmacy)',
   'Retail & Supermarket',
   'Restaurant, Cafe & Hotel',
   'Education & Training Institute',
@@ -64,6 +69,7 @@ export default function RequestDemo() {
       preferredDate: '',
       preferredContactMethod: 'Phone Call',
       message: '',
+      acceptPrivacyPolicy: false,
     },
   });
 
@@ -337,6 +343,30 @@ export default function RequestDemo() {
                 />
                 {errors.message && (
                   <p className="mt-1 text-xs text-red-700">{errors.message.message}</p>
+                )}
+              </div>
+
+              <div>
+                <label className="flex items-start gap-2.5 cursor-pointer select-none rounded-xl border border-[#E5E2DA] bg-[#FAF9F6] px-4 py-3">
+                  <input
+                    type="checkbox"
+                    {...register('acceptPrivacyPolicy')}
+                    className="mt-0.5 h-4 w-4 shrink-0 rounded border-[#C5C0B6] accent-[#1B4332] cursor-pointer"
+                  />
+                  <span className="text-xs leading-relaxed text-[#57544F]">
+                    I consent to LAX360 Ventures using these details to schedule and deliver my
+                    software demonstration in accordance with the{' '}
+                    <Link
+                      to="/privacy-policy"
+                      className="font-medium text-[#1B4332] underline underline-offset-2 hover:text-[#122E22]"
+                    >
+                      Privacy Policy
+                    </Link>{' '}
+                    (v{POLICY_VERSION}). <span className="text-red-700">*</span>
+                  </span>
+                </label>
+                {errors.acceptPrivacyPolicy && (
+                  <p className="mt-1 text-xs text-red-700">{errors.acceptPrivacyPolicy.message}</p>
                 )}
               </div>
 

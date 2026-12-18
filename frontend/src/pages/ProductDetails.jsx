@@ -145,10 +145,13 @@ export default function ProductDetails() {
 
             <div className="lg:col-span-5">
               <ProductThumbnail
+                image={product.image}
+                name={product.name}
                 code={product.code}
                 category={product.category}
                 accentColor="#1B4332"
                 isAuthentic={product.contentStatus === 'authentic'}
+                variant="detail"
               />
             </div>
           </div>

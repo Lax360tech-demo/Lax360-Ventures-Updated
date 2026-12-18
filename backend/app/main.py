@@ -10,6 +10,8 @@ from .routes.auth import router as auth_router
 from .routes.cms import router as cms_router
 from .routes.demo_requests import router as demo_requests_router
 from .routes.health import router as health_router
+from .routes.privacy import router as privacy_router
+from .routes.privacy_admin import router as privacy_admin_router
 
 
 @asynccontextmanager
@@ -50,6 +52,8 @@ app.include_router(health_router)
 app.include_router(auth_router)
 app.include_router(cms_router)
 app.include_router(demo_requests_router)
+app.include_router(privacy_router)
+app.include_router(privacy_admin_router)
 
 @app.get("/")
 def root():

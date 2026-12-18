@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" fill="none">
+  <rect width="640" height="400" rx="16" fill="#F4F2EC"/>
+  <rect x="24" y="22" width="592" height="356" rx="14" fill="#FFFFFF" stroke="#E5E2DA" stroke-width="1.5"/>
+  <!-- POS Top Bar -->
+  <rect x="24" y="22" width="592" height="42" rx="14" fill="#2D3A3A"/>
+  <rect x="24" y="50" width="592" height="14" fill="#2D3A3A"/>
+  <rect x="44" y="36" width="144" height="14" rx="7" fill="#FFFFFF" fill-opacity="0.22"/>
+  <rect x="492" y="34" width="104" height="18" rx="9" fill="#1B4332"/>
+
+  <!-- Left: Product Grid & Barcode Search -->
+  <rect x="40" y="78" width="328" height="34" rx="8" fill="#FAF9F6" stroke="#E5E2DA"/>
+  <circle cx="58" cy="95" r="6" stroke="#8A867E" stroke-width="1.8"/>
+  <rect x="74" y="91" width="136" height="8" rx="4" fill="#B5B0A4"/>
+
+  <rect x="40" y="124" width="102" height="72" rx="10" fill="#FAF9F6" stroke="#E5E2DA"/>
+  <rect x="52" y="136" width="44" height="8" rx="4" fill="#1B4332"/>
+  <rect x="52" y="152" width="74" height="7" rx="3.5" fill="#141413"/>
+  <rect x="52" y="168" width="38" height="10" rx="5" fill="#EAF1ED"/>
+
+  <rect x="153" y="124" width="102" height="72" rx="10" fill="#FAF9F6" stroke="#E5E2DA"/>
+  <rect x="165" y="136" width="48" height="8" rx="4" fill="#A6864E"/>
+  <rect x="165" y="152" width="68" height="7" rx="3.5" fill="#141413"/>
+  <rect x="165" y="168" width="42" height="10" rx="5" fill="#FEF3C7"/>
+
+  <rect x="266" y="124" width="102" height="72" rx="10" fill="#FAF9F6" stroke="#E5E2DA"/>
+  <rect x="278" y="136" width="40" height="8" rx="4" fill="#1B4332"/>
+  <rect x="278" y="152" width="72" height="7" rx="3.5" fill="#141413"/>
+  <rect x="278" y="168" width="38" height="10" rx="5" fill="#EAF1ED"/>
+
+  <rect x="40" y="208" width="102" height="72" rx="10" fill="#FAF9F6" stroke="#E5E2DA"/>
+  <rect x="52" y="220" width="52" height="8" rx="4" fill="#2D3A3A"/>
+  <rect x="52" y="236" width="70" height="7" rx="3.5" fill="#141413"/>
+  <rect x="52" y="252" width="40" height="10" rx="5" fill="#EAF1ED"/>
+
+  <rect x="153" y="208" width="102" height="72" rx="10" fill="#FAF9F6" stroke="#E5E2DA"/>
+  <rect x="165" y="220" width="44" height="8" rx="4" fill="#1B4332"/>
+  <rect x="165" y="236" width="74" height="7" rx="3.5" fill="#141413"/>
+  <rect x="165" y="252" width="42" height="10" rx="5" fill="#EAF1ED"/>
+
+  <rect x="266" y="208" width="102" height="72" rx="10" fill="#FAF9F6" stroke="#E5E2DA"/>
+  <rect x="278" y="220" width="48" height="8" rx="4" fill="#A6864E"/>
+  <rect x="278" y="236" width="66" height="7" rx="3.5" fill="#141413"/>
+  <rect x="278" y="252" width="38" height="10" rx="5" fill="#FEF3C7"/>
+
+  <!-- Payment Modes Bar -->
+  <rect x="40" y="294" width="328" height="68" rx="10" fill="#FAF9F6" stroke="#E5E2DA"/>
+  <rect x="56" y="314" width="88" height="28" rx="8" fill="#1B4332"/>
+  <rect x="156" y="314" width="88" height="28" rx="8" fill="#FFFFFF" stroke="#D6D2C9"/>
+  <rect x="256" y="314" width="96" height="28" rx="8" fill="#FFFFFF" stroke="#D6D2C9"/>
+
+  <!-- Right: GST Invoice Receipt -->
+  <rect x="384" y="78" width="216" height="284" rx="10" fill="#FAF9F6" stroke="#E5E2DA"/>
+  <rect x="400" y="94" width="92" height="10" rx="5" fill="#141413"/>
+  <rect x="530" y="92" width="54" height="14" rx="7" fill="#EAF1ED"/>
+  <line x1="400" y1="118" x2="584" y2="118" stroke="#E5E2DA"/>
+  <rect x="400" y="132" width="112" height="7" rx="3.5" fill="#141413"/>
+  <rect x="546" y="132" width="38" height="7" rx="3.5" fill="#57544F"/>
+  <rect x="400" y="152" width="96" height="7" rx="3.5" fill="#141413"/>
+  <rect x="546" y="152" width="38" height="7" rx="3.5" fill="#57544F"/>
+  <rect x="400" y="172" width="120" height="7" rx="3.5" fill="#141413"/>
+  <rect x="546" y="172" width="38" height="7" rx="3.5" fill="#57544F"/>
+  <line x1="400" y1="196" x2="584" y2="196" stroke="#E5E2DA" stroke-dasharray="4 4"/>
+  <rect x="400" y="210" width="76" height="7" rx="3.5" fill="#8A867E"/>
+  <rect x="542" y="210" width="42" height="7" rx="3.5" fill="#8A867E"/>
+  <rect x="400" y="232" width="66" height="12" rx="4" fill="#141413"/>
+  <rect x="524" y="230" width="60" height="16" rx="4" fill="#1B4332"/>
+  <rect x="400" y="308" width="184" height="36" rx="18" fill="#1B4332"/>
+</svg>

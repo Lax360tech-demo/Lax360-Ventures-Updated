@@ -95,7 +95,20 @@ export const authService = {
     return data.user;
   },
 
-  async register({ fullName, email, mobile, password, profileData }) {
+  async register({
+    fullName,
+    email,
+    mobile,
+    password,
+    profileData,
+    acceptPrivacyPolicy = false,
+    acceptTerms = false,
+    marketingOptIn = false,
+    isUnder18 = false,
+    parentalConsentConfirmed = false,
+    policyVersion = '2026-12-18',
+    termsVersion = '2026-12-18',
+  }) {
     const data = await authFetch('/register', {
       method: 'POST',
       body: JSON.stringify({
@@ -104,6 +117,13 @@ export const authService = {
         mobile: (mobile || '').trim(),
         password,
         profileData: profileData || {},
+        acceptPrivacyPolicy: Boolean(acceptPrivacyPolicy),
+        acceptTerms: Boolean(acceptTerms),
+        marketingOptIn: Boolean(marketingOptIn),
+        isUnder18: Boolean(isUnder18),
+        parentalConsentConfirmed: Boolean(parentalConsentConfirmed),
+        policyVersion,
+        termsVersion,
       }),
     });
     setAuthToken(data.access_token || null);

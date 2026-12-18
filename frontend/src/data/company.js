@@ -22,13 +22,13 @@ export const COMPANY_INFO = {
     },
     {
       city: 'Bangalore',
-      label: 'Technology Hub',
+      label: '',
       address: '472/7, 20th L Cross Road, AVS Layout, Koramangala, Bengaluru, Karnataka – 560034',
       phones: ['+91 95666 79928'],
     },
     {
       city: 'Mumbai',
-      label: 'Regional Tech Office',
+      label: '',
       address: 'Level 4, Dynasty Business Park, Andheri–Kurla Road, A-Wing, J. B. Nagar, Andheri East, Mumbai, Maharashtra – 400059',
       phones: ['+91 95666 05272'],
     },

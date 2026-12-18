@@ -7,6 +7,7 @@ import { Eye, EyeOff, Loader2, Lock, Shield } from 'lucide-react';
 import { PageShell } from '../components/common/MotionPrimitives';
 import { useAuth } from '../context/AuthContext';
 import { authService } from '../services/authService';
+import { POLICY_VERSION } from '../services/cookieConsentService';
 
 const loginSchema = z.object({
   email: z.string().trim().email('Please enter a valid email address'),
@@ -214,6 +215,18 @@ export default function Login({ defaultPortal = 'customer' }) {
                 <span>{isAdminPortal ? 'Sign In to Admin Panel' : 'Sign In'}</span>
               )}
             </button>
+
+            <p className="pt-1 text-center text-[11px] leading-relaxed text-[#8A867E]">
+              Protected by session security. Review our{' '}
+              <Link to="/privacy-policy" className="font-medium text-[#1B4332] hover:underline">
+                Privacy Policy (v{POLICY_VERSION})
+              </Link>{' '}
+              and{' '}
+              <Link to="/cookie-policy" className="font-medium text-[#1B4332] hover:underline">
+                Cookie Policy
+              </Link>
+              .
+            </p>
 
             {!isAdminPortal && (
               <p className="pt-3 text-center text-xs text-[#57544F]">

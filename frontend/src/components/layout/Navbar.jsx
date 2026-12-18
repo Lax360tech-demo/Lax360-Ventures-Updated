@@ -146,6 +146,16 @@ export default function Navbar() {
                         <ArrowUpRight className="w-3.5 h-3.5" />
                       </Link>
                     )}
+                    <Link
+                      to="/privacy-settings"
+                      onClick={() => setAccountMenuOpen(false)}
+                      className="mt-1 flex items-center justify-between rounded-lg px-3 py-2 text-[13px] font-medium text-[#141413] hover:bg-[#FAF9F6]"
+                    >
+                      <span className="flex items-center gap-1.5">
+                        <Shield className="w-3.5 h-3.5 text-[#1B4332]" />
+                        Privacy Centre
+                      </span>
+                    </Link>
                     <button
                       type="button"
                       onClick={handleLogout}
@@ -221,6 +231,14 @@ export default function Navbar() {
                     <div className="px-3 py-1.5 text-xs text-[#57544F]">
                       Signed in as <span className="font-medium text-[#141413]">{user?.email}</span>
                     </div>
+                    <Link
+                      to="/privacy-settings"
+                      onClick={() => setMobileOpen(false)}
+                      className="flex items-center justify-center gap-2 rounded-full border border-[#E5E2DA] bg-white px-4 py-2.5 text-sm font-medium text-[#141413]"
+                    >
+                      <Shield className="h-4 w-4 text-[#1B4332]" />
+                      Privacy Centre
+                    </Link>
                     <button
                       type="button"
                       onClick={handleLogout}

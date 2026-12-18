@@ -44,6 +44,8 @@ export default function ProductCard({ product }) {
       <div>
         <div className="transition-transform duration-300 group-hover:scale-[1.015]">
           <ProductThumbnail
+            image={product.image}
+            name={product.name}
             code={product.code}
             category={product.category}
             accentColor={accent.color}

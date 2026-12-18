@@ -10,7 +10,6 @@ import {
   EASE_LUSION,
 } from '../components/common/MotionPrimitives';
 import DarkSpotlightCard from '../components/common/DarkSpotlightCard';
-import AnimatedCounter from '../components/common/AnimatedCounter';
 import KineticMarquee from '../components/home/KineticMarquee';
 import LiveWebShowcase from '../components/home/LiveWebShowcase';
 import ProductEcosystemCarousel from '../components/home/ProductEcosystemCarousel';
@@ -163,46 +162,6 @@ export default function Home() {
               </div>
             </div>
           </div>
-
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.75, delay: 0.36, ease: EASE_LUSION }}
-            className="mt-10 grid grid-cols-2 gap-6 border-t border-[#E5E2DA] pt-7 sm:grid-cols-4"
-          >
-            <div>
-              <div className="font-editorial text-3xl sm:text-4xl text-[#141413]">
-                <AnimatedCounter value={100} suffix="%" />
-              </div>
-              <div className="mt-1 text-xs font-mono uppercase tracking-[0.14em] text-[#8A867E]">
-                Custom-Engineered IT
-              </div>
-            </div>
-            <div>
-              <div className="font-editorial text-3xl sm:text-4xl text-[#141413]">
-                <AnimatedCounter value={cmsStore.getCategories().length} />
-              </div>
-              <div className="mt-1 text-xs font-mono uppercase tracking-[0.14em] text-[#8A867E]">
-                Industry Verticals
-              </div>
-            </div>
-            <div>
-              <div className="font-editorial text-3xl sm:text-4xl text-[#141413]">
-                <AnimatedCounter value={3} />
-              </div>
-              <div className="mt-1 text-xs font-mono uppercase tracking-[0.14em] text-[#8A867E]">
-                Indian Tech Hubs
-              </div>
-            </div>
-            <div>
-              <div className="font-editorial text-3xl sm:text-4xl text-[#141413]">
-                <AnimatedCounter value={360} suffix="°" />
-              </div>
-              <div className="mt-1 text-xs font-mono uppercase tracking-[0.14em] text-[#8A867E]">
-                Integrated Execution
-              </div>
-            </div>
-          </motion.div>
         </div>
       </section>
 

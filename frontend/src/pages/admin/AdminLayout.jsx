@@ -15,6 +15,7 @@ import {
   ArrowUpRight,
   CheckCircle2,
   AlertCircle,
+  ShieldCheck,
 } from 'lucide-react';
 import BrandLogo from '../../components/common/BrandLogo';
 import { useAuth } from '../../context/AuthContext';
@@ -26,6 +27,7 @@ const SIDEBAR_ITEMS = [
   { label: 'Categories', to: '/admin/categories', icon: FolderTree },
   { label: 'Homepage Content', to: '/admin/homepage', icon: LayoutTemplate },
   { label: 'Demo Requests', to: '/admin/requests', icon: ClipboardList },
+  { label: 'Privacy & Compliance', to: '/admin/privacy', icon: ShieldCheck },
   { label: 'Activity Logs', to: '/admin/logs', icon: History },
 ];
 
