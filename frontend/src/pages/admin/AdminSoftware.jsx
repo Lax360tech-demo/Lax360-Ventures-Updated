@@ -1,6 +1,6 @@
 import { useEffect, useState, useMemo } from 'react';
 import { useOutletContext } from 'react-router-dom';
-import { Plus, Search, Pencil, Trash2, X } from 'lucide-react';
+import { Plus, Search, Pencil, Trash2, X, Upload, Image as ImageIcon } from 'lucide-react';
 import { cmsStore, useCmsVersion } from '../../services/cmsStore';
 
 const EMPTY = {
@@ -8,8 +8,7 @@ const EMPTY = {
   code: '',
   category: '',
   shortDescription: '',
-  demoUrl: '',
-  demoAvailable: false,
+  image: '',
   featuresText: '',
 };
 
@@ -56,11 +55,30 @@ export default function AdminSoftware() {
       code: p.code,
       category: p.category,
       shortDescription: p.shortDescription,
-      demoUrl: p.demoUrl || '',
-      demoAvailable: Boolean(p.demoAvailable),
+      image: p.image || '',
       featuresText: (p.features || []).join('\n'),
     });
     setModalOpen(true);
+  };
+
+  const handleImageUpload = (e) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    if (!file.type.startsWith('image/')) {
+      notify('Please select a valid image file (PNG, JPG, SVG, WebP)', 'error');
+      return;
+    }
+    if (file.size > 2 * 1024 * 1024) {
+      notify('Image size must be under 2 MB', 'error');
+      return;
+    }
+    const reader = new FileReader();
+    reader.onload = () => {
+      if (typeof reader.result === 'string') {
+        setForm((prev) => ({ ...prev, image: reader.result }));
+      }
+    };
+    reader.readAsDataURL(file);
   };
 
   const handleSave = async (e) => {
@@ -70,8 +88,9 @@ export default function AdminSoftware() {
       code: form.code,
       category: form.category,
       shortDescription: form.shortDescription,
-      demoUrl: form.demoUrl.trim(),
-      demoAvailable: form.demoAvailable && Boolean(form.demoUrl.trim()),
+      image: form.image.trim(),
+      demoAvailable: false,
+      demoUrl: '',
       features: form.featuresText
         .split('\n')
         .map((s) => s.trim())
@@ -110,8 +129,7 @@ export default function AdminSoftware() {
         <div>
           <h1 className="font-editorial text-3xl text-[#141413]">Software Products</h1>
           <p className="mt-1 text-xs text-[#57544F]">
-            Add, edit, configure individual demo URLs, or delete any of the {products.length}{' '}
-            software products.
+            Add, edit, upload images, or delete any of the {products.length} software products.
           </p>
         </div>
         <button
@@ -263,25 +281,48 @@ export default function AdminSoftware() {
                 />
               </div>
 
-              <div>
-                <label className="block font-medium mb-1">
-                  Live Demo URL (`/live-demo/...` or `https://...`)
-                </label>
-                <input
-                  value={form.demoUrl}
-                  onChange={(e) => setForm({ ...form, demoUrl: e.target.value })}
-                  className="w-full rounded-xl border border-[#D6D2C9] px-3.5 py-2 font-mono"
-                />
+              <div className="space-y-2">
+                <label className="block font-medium">Software Preview Image (URL or Upload)</label>
+                <div className="flex flex-wrap items-center gap-2">
+                  <input
+                    value={form.image}
+                    onChange={(e) => setForm({ ...form, image: e.target.value })}
+                    placeholder="/images/software/... or https://..."
+                    className="flex-1 rounded-xl border border-[#D6D2C9] px-3.5 py-2 font-mono"
+                  />
+                  <label className="inline-flex cursor-pointer items-center gap-1.5 rounded-xl border border-[#D6D2C9] bg-[#FAF9F6] px-3.5 py-2 font-medium text-[#141413] hover:border-[#1B4332]">
+                    <Upload className="h-3.5 w-3.5 text-[#1B4332]" />
+                    <span>Upload Image</span>
+                    <input
+                      type="file"
+                      accept="image/*"
+                      onChange={handleImageUpload}
+                      className="hidden"
+                    />
+                  </label>
+                </div>
+                {form.image ? (
+                  <div className="relative h-32 w-full overflow-hidden rounded-xl border border-[#E5E2DA] bg-[#FAF9F6]">
+                    <img
+                      src={form.image}
+                      alt="Software preview"
+                      className="h-full w-full object-cover object-top"
+                    />
+                    <button
+                      type="button"
+                      onClick={() => setForm((prev) => ({ ...prev, image: '' }))}
+                      className="absolute right-2 top-2 rounded-full bg-white/90 px-2.5 py-1 text-[10px] font-medium text-red-700 shadow-sm hover:bg-white"
+                    >
+                      Remove
+                    </button>
+                  </div>
+                ) : (
+                  <div className="flex h-20 items-center justify-center gap-2 rounded-xl border border-dashed border-[#D6D2C9] bg-[#FAF9F6] text-[11px] text-[#8A867E]">
+                    <ImageIcon className="h-4 w-4" />
+                    <span>No custom image set (category preview will be used)</span>
+                  </div>
+                )}
               </div>
-
-              <label className="flex items-center gap-2 cursor-pointer">
-                <input
-                  type="checkbox"
-                  checked={form.demoAvailable}
-                  onChange={(e) => setForm({ ...form, demoAvailable: e.target.checked })}
-                />
-                <span>Enable Live Demo button on this product</span>
-              </label>
 
               <div>
                 <label className="block font-medium mb-1">Features (one per line)</label>

@@ -1,3 +1,4 @@
+import { useEffect, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { ArrowRight, Lock } from 'lucide-react';
 import DarkSpotlightCard from '../common/DarkSpotlightCard';
@@ -20,8 +21,20 @@ export default function ProductCard({ product }) {
   const { isAuthenticated } = useAuth();
   const navigate = useNavigate();
   const accent = pickAccent(product.code);
+  const [hasCursorView, setHasCursorView] = useState(false);
 
-  const handleRequestDemo = () => {
+  useEffect(() => {
+    const finePointer = window.matchMedia('(pointer: fine)').matches;
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    setHasCursorView(finePointer && !reducedMotion);
+  }, []);
+
+  const handleViewDetails = () => {
+    navigate(`/products/${product.id}`);
+  };
+
+  const handleRequestDemo = (e) => {
+    e.stopPropagation();
     if (!isAuthenticated) {
       navigate('/login', {
         state: {
@@ -37,6 +50,8 @@ export default function ProductCard({ product }) {
   return (
     <DarkSpotlightCard
       cursorLabel="VIEW"
+      onClick={handleViewDetails}
+      className="cursor-pointer"
       accentColor={accent.color}
       accentGlow={accent.glow}
       accentBorder={accent.border}
@@ -71,14 +86,18 @@ export default function ProductCard({ product }) {
 
       <div className="mt-4 border-t border-[#F0EDE6] pt-3.5">
         <div className="flex items-center gap-2">
-          <Link
-            to={`/products/${product.id}`}
-            className="inline-flex flex-1 items-center justify-center rounded-full border border-[#D6D2C9] bg-[#FAF9F6] px-3 py-2 text-xs font-medium text-[#141413] transition hover:border-[#141413]"
-          >
-            View Details
-          </Link>
+          {!hasCursorView && (
+            <Link
+              to={`/products/${product.id}`}
+              onClick={(e) => e.stopPropagation()}
+              className="inline-flex flex-1 items-center justify-center rounded-full border border-[#D6D2C9] bg-[#FAF9F6] px-3 py-2 text-xs font-medium text-[#141413] transition hover:border-[#141413]"
+            >
+              View Details
+            </Link>
+          )}
           <button
             type="button"
+            data-cursor=""
             onClick={handleRequestDemo}
             className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-full bg-[#1B4332] px-3 py-2 text-xs font-medium text-white transition hover:bg-[#122E22]"
           >

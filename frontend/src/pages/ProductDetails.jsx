@@ -2,7 +2,6 @@ import { useParams, Link, useNavigate } from 'react-router-dom';
 import {
   ArrowLeft,
   ArrowRight,
-  ArrowUpRight,
   Check,
   Building2,
   Lock,
@@ -13,7 +12,6 @@ import DarkSpotlightCard from '../components/common/DarkSpotlightCard';
 import ProductThumbnail from '../components/products/ProductThumbnail';
 import { cmsStore, useCmsVersion } from '../services/cmsStore';
 import { useAuth } from '../context/AuthContext';
-import { getSafeDemoUrl, openLiveDemoUrl } from '../utils/demoLauncher';
 
 export default function ProductDetails() {
   const { id } = useParams();
@@ -40,8 +38,6 @@ export default function ProductDetails() {
       </PageShell>
     );
   }
-
-  const safeDemoUrl = product.demoAvailable ? getSafeDemoUrl(product.demoUrl) : null;
 
   const handleRequestDemo = () => {
     if (!isAuthenticated) {
@@ -92,29 +88,6 @@ export default function ProductDetails() {
               </p>
 
               <div className="mt-8 flex flex-wrap items-center gap-4">
-                {safeDemoUrl && (
-                  <button
-                    type="button"
-                    onClick={() => {
-                      if (!isAuthenticated) {
-                        navigate('/login', {
-                          state: {
-                            from: safeDemoUrl,
-                            productName: product.name,
-                          },
-                        });
-                        return;
-                      }
-                      openLiveDemoUrl(safeDemoUrl);
-                    }}
-                    className="inline-flex items-center gap-2 rounded-full bg-[#141413] px-6 py-3.5 text-sm font-medium text-white transition hover:bg-[#1B4332]"
-                  >
-                    {!isAuthenticated && <Lock className="h-4 w-4 opacity-80" />}
-                    <span>Live Demo</span>
-                    <ArrowUpRight className="h-4 w-4" />
-                  </button>
-                )}
-
                 <button
                   type="button"
                   onClick={handleRequestDemo}
